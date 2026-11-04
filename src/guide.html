@@ -186,6 +186,7 @@
   .subhead .gcount{margin-left:8px; font-size:11px; font-weight:700; color:var(--ink-faint); text-transform:none; letter-spacing:0;}
   .scard .sreg{font-size:10.5px; font-weight:700; color:var(--ink-faint);}
   .shop-card .shop-img{display:inline-block; margin-top:6px; font-size:11.5px; font-weight:700; color:var(--ocean); text-decoration:none;}
+  .more-btn{display:block; margin:18px auto 0; font:inherit; font-size:13px; font-weight:800; padding:11px 22px; border-radius:999px; border:1.5px solid var(--ocean); background:var(--surface); color:var(--ocean); cursor:pointer;}
   .lv.mine{background:var(--ocean-soft); color:var(--ocean);}
   .card-actions{display:flex; align-items:center; gap:6px;}
   .del-btn{font:inherit; font-size:11px; font-weight:700; color:var(--ink-faint); background:none; border:1.5px solid var(--line); border-radius:999px; padding:4px 10px; cursor:pointer;}
@@ -935,7 +936,14 @@
         }).join("")+'</div>'
       : '';
   }
-  var FILTER = {place:"top", food:"top"};   // 처음에는 필수·추천만 보이고 검토필요는 숨김
+  // 처음에는 핵심 스팟만 (data/core.json + 담아둔 곳 + 직접 추가한 곳). 더 보려면 "추천까지" / "검토필요 포함"
+  var FILTER = {place:"core", food:"core"};
+  var CORE = {place:{}, food:{}};
+  (function(){ var c = window.GUIDE_CORE || {}; ["place","food"].forEach(function(k){ (c[k]||[]).forEach(function(id){ CORE[k][id] = true; }); }); })();
+  function isCore(it, kind){
+    if (CORE[kind][it.id] || it.custom) return true;
+    return !!loadPicks(kind==="place" ? "au_places" : "au_food")[it.id];
+  }
   // 도시 구분: 지역(region) → 권역(TRIP_ZONES) → 도시. 권역에 없는 지역(직접 추가한 곳 등)은 도시 없음
   var CITY = {place:"all", food:"all"};
   var CITY_NAME = {SYD:"시드니", MEL:"멜버른"}, CITY_COLOR = {SYD:"#1F7AC2", MEL:"#E07A2F"};
@@ -1007,9 +1015,9 @@
     return alert + quick + '<details class="more"><summary>상세보기</summary><dl>'+rows+'</dl></details>';
   }
   function renderFilter(kind, items){
-    var n = {all:items.length, top:0, chk:0};
-    items.forEach(function(it){ if (levelOf(it)==="검토필요") n.chk++; else n.top++; });
-    var defs = [["top","필수·추천"],["all","검토필요 포함"],["chk","검토필요만"]];
+    var n = {core:0, top:0, all:items.length};
+    items.forEach(function(it){ if (isCore(it, kind)) n.core++; if (levelOf(it)!=="검토필요") n.top++; });
+    var defs = [["core","핵심만"],["top","추천까지"],["all","검토필요 포함"]];
     document.getElementById(kind+"-filter").innerHTML = defs.map(function(f){
       return '<button class="filter-btn'+(FILTER[kind]===f[0]?" on":"")+'" onclick="setGuideFilter(\''+kind+'\',\''+f[0]+'\')">'+f[1]+'<span>'+n[f[0]]+'</span></button>';
     }).join("");
@@ -1017,7 +1025,14 @@
   function applyFilter(kind, items){
     var f = FILTER[kind];
     if (f==="all") return items;
-    return items.filter(function(it){ var c = levelOf(it)==="검토필요"; return f==="chk" ? c : !c; });
+    if (f==="core") return items.filter(function(it){ return isCore(it, kind); });
+    return items.filter(function(it){ return levelOf(it)!=="검토필요"; });
+  }
+  // 핵심 보기일 때 목록 맨 아래 "나머지 더 보기"
+  function moreBtn(kind, items){
+    if (FILTER[kind]!=="core") return "";
+    var rest = items.filter(function(it){ return !isCore(it, kind) && levelOf(it)!=="검토필요"; }).length;
+    return rest ? '<button class="more-btn" onclick="setGuideFilter(\''+kind+'\',\'top\')">추천 '+rest+'곳 더 보기</button>' : '';
   }
   window.setGuideFilter = function(kind, f){
     FILTER[kind] = f;
@@ -1081,12 +1096,12 @@
     renderFilter("place", list);
     if (!document.getElementById("place-new-title")) renderAddForm("place");
     renderRemoved("place");
-    var groups = grouped("place", applyFilter("place", list));
+    var groups = grouped("place", applyFilter("place", list)), more = moreBtn("place", list);
     document.getElementById("place-grid").innerHTML = groups.map(function(g){
       var cards = g.items.map(function(s){ return simpleCard(s, "place", !!picks[s.id]);
       }).join("");
       return groupHead(g)+'<div class="grid">'+cards+'</div>';
-    }).join("");
+    }).join("") + more;
     renderPlaceSummary();
   }
   function renderPlaceSummary(){
@@ -1112,12 +1127,12 @@
     renderFilter("food", list);
     if (!document.getElementById("food-new-title")) renderAddForm("food");
     renderRemoved("food");
-    var groups = grouped("food", applyFilter("food", list));
+    var groups = grouped("food", applyFilter("food", list)), more = moreBtn("food", list);
     document.getElementById("food-grid").innerHTML = groups.map(function(g){
       var cards = g.items.map(function(f){ return simpleCard(f, "food", !!picks[f.id]);
       }).join("");
       return groupHead(g)+'<div class="grid">'+cards+'</div>';
-    }).join("");
+    }).join("") + more;
     renderFoodSummary();
   }
   function renderFoodSummary(){
@@ -1206,7 +1221,7 @@
         if (/^m_/.test(String(id))){ window.showTab("mart"); return true; }
         return false;
       }
-      if (FILTER[kind]!=="all" || CITY[kind]!=="all"){ FILTER[kind] = "all"; CITY[kind] = "all"; rerender(kind); }
+      if (FILTER[kind]!=="all" || CITY[kind]!=="all"){ FILTER[kind] = "all"; CITY[kind] = "all"; rerender(kind); }   // 핵심 밖 카드도 보이게
       window.showTab(kind==="place" ? "places" : "food");
       var cards = document.getElementById(kind+"-grid").querySelectorAll(".card"), card = null;
       for (var i=0;i<cards.length;i++){ if (cards[i].getAttribute("data-id")===id){ card = cards[i]; break; } }
