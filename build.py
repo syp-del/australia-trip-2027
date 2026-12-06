@@ -111,10 +111,11 @@ def main():
     core = json.loads((ROOT / "data" / "core.json").read_text())
     core.pop("_note", None)
     shopping = json.loads((ROOT / "data" / "shopping.json").read_text())
+    melhotels = json.loads((ROOT / "data" / "mel_hotels.json").read_text())
     zones = json.loads((ROOT / "data" / "zones.json").read_text())
     photos = sorted(f.stem for f in (ROOT / "img").glob("*.jpg"))
-    data = "<script>window.GUIDE_EXTRA=%s;window.GUIDE_DETAILS=%s;window.GUIDE_PHOTOS=%s;window.GUIDE_TAGS=%s;window.TRIP_ZONES=%s;window.GUIDE_CORE=%s;window.GUIDE_SHOPPING=%s;</script>" % tuple(
-        json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") for x in (extra, details, photos, tags, zones, core, shopping))
+    data = "<script>window.GUIDE_EXTRA=%s;window.GUIDE_DETAILS=%s;window.GUIDE_PHOTOS=%s;window.GUIDE_TAGS=%s;window.TRIP_ZONES=%s;window.GUIDE_CORE=%s;window.GUIDE_SHOPPING=%s;window.MEL_HOTELS=%s;</script>" % tuple(
+        json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") for x in (extra, details, photos, tags, zones, core, shopping, melhotels))
     shell = shell.replace("<!--PANE_SCRIPTS-->", data + "\n" + "\n".join(pane_scripts))
     head_end = shell.index("</style>") + len("</style>")
     page = ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'

@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "trip": "멜버른 3박 (2027-02-15 월 체크인 ~ 2027-02-18 목 체크아웃), 성인 2 + 7세 여아 2",
+    "researched_on": "2026-12-06",
+    "price_note": "2027년 2월 날짜로 실제 요금이 표시된 리스팅은 찾지 못함 → price_feb2027는 전부 \"\". past_price_reference는 블로그에 적힌 과거 지불액(날짜 다름)이라 참고만."
+  },
+  "hotels": [
+    {
+      "rank_for_family": 1,
+      "name_ko": "메리톤 스위트 멜버른 (메리톤 스위트 킹 스트리트)",
+      "name_en": "Meriton Suites Melbourne (Meriton Suites King Street Melbourne)",
+      "type": "아파트호텔(레지던스)",
+      "address_area": "140 King Street, Melbourne VIC 3000 (CBD 서쪽, 서던크로스역 도보권). 승하차는 뒤편 24 Gallaghers Place",
+      "free_tram_zone": "yes (CBD 그리드 안, 한국 블로그도 '무료트램존 안' 명시)",
+      "room_for_4": "2 Bedroom Suite (68㎡, 최대 4인, 13~52층). 6인용 3 Bedroom Altitude Suite(99㎡)도 있음",
+      "kitchen": "yes - 모든 스위트에 주방 (블로그: 냄비·식기 충분, 버터 스테이크 조리 후기)",
+      "washing_machine": "yes - 객실 내 세탁기+건조기 (공식 'In-Suite Laundry', 블로그: 세제 제공)",
+      "nearby_supermarket": "Woolworths 바로 옆(작은 매장), 큰 Coles 도보권 (한국 블로그 기준)",
+      "parking": "호텔 내 주차장 없음. 제휴 외부 주차장 1박 AUD 40 (공식 사이트)",
+      "price_feb2027": "",
+      "past_price_reference": "2025년 10월 투베드룸 5박 총 AUD 2,742 (약 AUD 550/박) - 블로그 내돈내산",
+      "why_koreans_like": "2023년 신축이라 깨끗하고, 객실 내 세탁기·건조기+풀키친, 실내 온수풀·사우나, 한국인 직원이 있어 소통 편하다는 후기가 2025~2026년에 연달아 올라옴",
+      "downsides": "비쌈. 청소는 3일에 1번(2박 단기 숙박 시 청소 없음). 작은 방이 좁음. 이전 투숙객의 고기 냄새·레인지후드 냄새가 남는다는 후기 → 고기 구울 때 환기 신경. 젓가락 없음. 주차는 외부 주차장",
+      "google_maps_query": "Meriton Suites Melbourne 140 King St Melbourne VIC 3000",
+      "sources": [
+        "https://blog.naver.com/whyrinn/224233290161",
+        "https://blog.naver.com/silver_shini/223707283889",
+        "https://blog.naver.com/zmzm5573/223766201469",
+        "https://www.meritonsuites.com.au/our-hotels/victoria/melbourne-cbd/melbourne/"
+      ]
+    },
+    {
+      "rank_for_family": 2,
+      "name_ko": "플래티넘 시티 서비스 아파트먼트",
+      "name_en": "Platinum City Serviced Apartments",
+      "type": "서비스드 아파트먼트",
+      "address_area": "327 La Trobe Street, Melbourne VIC 3000 (인터폰 305, 사무실 3층). 주립도서관·멜버른 센트럴 쪽 CBD 북쪽",
+      "free_tram_zone": "yes (La Trobe St는 무료존 북쪽 경계선 위 - 경계선 도로라 La Trobe St 트램도 무료. 블로그도 '무료트램존 근처')",
+      "room_for_4": "Two Bedroom Apartment 약 50㎡, 4인, 더블 1 + 퀸 1 (예약사이트 표기). 블로그 작성자는 1베드(트윈) 이용",
+      "kitchen": "yes - 조리도구 완비, 블로그에서 아이와 고기 굽고 라면 끓여 먹음. 창문이 조금 열려 고기 구울 때 환기 가능",
+      "washing_machine": "yes - 욕실 안 세탁기(세제 제공). 건조기는 확인 필요(블로그는 건조대+에어컨으로 말림)",
+      "nearby_supermarket": "Woolworths 가까움, Coles 조금 더 걸음 (블로그)",
+      "parking": "유료 - 예약사이트별 AUD 25~30/일, 자리 제한·높이 제한 있음. 외부 주차라는 사이트도 있어 확인 필요",
+      "price_feb2027": "",
+      "past_price_reference": "확인 필요 (블로그에 가격 없음, 보증금 AUD 200 카드 결제 후 환불)",
+      "why_koreans_like": "아이 동반 7박 후기에서 '취사 가능 가성비 숙소', 마트·무료트램·주립도서관 가깝고 밤에 걸어와도 안전했다는 평",
+      "downsides": "수건을 매일 3층 사무실에서 받아와야 함. 창문이 조금만 열려 빨래 건조 느림. 건물이 일반 레지던스 빌딩이라 프런트 상주형 호텔 아님(인터폰 체크인)",
+      "google_maps_query": "Platinum City Serviced Apartments 327 La Trobe St Melbourne",
+      "sources": [
+        "https://blog.naver.com/honeymory/223841679829",
+        "https://au.hotels.com/ho676489"
+      ]
+    },
+    {
+      "rank_for_family": 3,
+      "name_ko": "클라리온 스위트 게이트웨이",
+      "name_en": "Clarion Suites Gateway",
+      "type": "아파트호텔(스위트)",
+      "address_area": "1 William Street, Melbourne VIC 3000 (Flinders St 모퉁이, 야라강변, 이민박물관 맞은편)",
+      "free_tram_zone": "yes (Flinders St 라인, CBD 남서쪽 끝). 플린더스역 약 0.6km, 사우스뱅크/NGV는 강 건너 도보권",
+      "room_for_4": "Two Bedroom Suite (강 전망 2베드룸 객실 있음)",
+      "kitchen": "yes - 2베드룸 스위트는 풀키친/키치넷 (예약사이트·호텔 설명). 한국 블로그: 1베드 레지던스형에서 취사 가능",
+      "washing_machine": "yes - 2베드룸 스위트 객실 내 세탁시설 + 게스트 공용 세탁실 (호텔 설명 기준)",
+      "nearby_supermarket": "확인 필요",
+      "parking": "유료 - 자체 안내 AUD 27/박, 예약사이트 AUD 30~35/일 (출처마다 다름, 확인 필요)",
+      "price_feb2027": "",
+      "past_price_reference": "2016년 블로그 약 USD 100/박(객실 타입 불명) - 너무 오래돼 참고 불가 수준",
+      "why_koreans_like": "2011년부터 한국 블로그 후기가 꾸준한 '멜버른 레지던스 정석' - 야라강 전망, 플린더스역·페더레이션 스퀘어 가깝고 취사 가능",
+      "downsides": "1998년 건물이라 인테리어가 낡았다는 평, 층에 따라 소음(철로) 후기. 2베드룸은 예약 시 1박 선결제. 최근 네이버 글 상당수가 아고다 제휴 정보글이라 실후기는 적음",
+      "google_maps_query": "Clarion Suites Gateway 1 William St Melbourne",
+      "sources": [
+        "https://blog.naver.com/comaism/222391350694",
+        "https://blog.naver.com/lioil1219/220591659777",
+        "https://www.choicehotels.com/victoria/melbourne/clarion-hotels/au603"
+      ]
+    },
+    {
+      "rank_for_family": 4,
+      "name_ko": "윈덤 호텔 멜버른",
+      "name_en": "Wyndham Hotel Melbourne",
+      "type": "호텔+아파트먼트 객실",
+      "address_area": "199 William Street, Melbourne VIC 3000 (CBD 중앙 서쪽, 서던크로스역 도보 약 10분)",
+      "free_tram_zone": "yes (CBD 그리드 안)",
+      "room_for_4": "2 Bedroom Apartment - 더블룸 1 + 싱글 2개 트윈룸 1, 거실·주방 (블로그). 예약사이트 표기 약 47㎡(506 sq ft), 4인",
+      "kitchen": "yes - 가스레인지, 냄비·식기, 전자레인지, 식기세척기, 냉장고, 4인 식탁 (블로그)",
+      "washing_machine": "확인 필요 (블로그에 언급 없음, 예약사이트엔 'Laundry facilities'만 표기 - 객실 내인지 공용인지 불명)",
+      "nearby_supermarket": "확인 필요",
+      "parking": "유료 AUD 30 (사이트에 따라 '호텔 내 1박' 또는 '약 200m 외부 주차장 1일'로 다르게 표기 - 확인 필요)",
+      "price_feb2027": "",
+      "past_price_reference": "2024년 4인 가족 투베드룸 1박 '10만원대 후반~20만원대 초반' (블로그 내돈내산)",
+      "why_koreans_like": "3~4인 가족이 방 2개+거실+풀키친을 20만원 안팎에 쓸 수 있는 CBD 가성비 아파트먼트, 루프탑 수영장·바비큐 공간",
+      "downsides": "트윈룸은 잠만 잘 크기. 테라스 청결 아쉬움. 세탁기 객실 내 여부 미확인. 한국 후기 수가 적음",
+      "google_maps_query": "Wyndham Hotel Melbourne 199 William St Melbourne",
+      "sources": [
+        "https://blog.naver.com/imhee227/223592154450",
+        "https://hotels.com/ho477104/wyndham-hotel-melbourne-melbourne-australia"
+      ]
+    },
+    {
+      "rank_for_family": 5,
+      "name_ko": "루미나 스위트",
+      "name_en": "Lumina Suites",
+      "type": "아파트호텔(레지던스 건물 일부 층 운영)",
+      "address_area": "105 Batman Street, West Melbourne VIC 3003 (Flagstaff Gardens 서쪽, 퀸빅토리아마켓 도보권). 둥근 'LUMINA' 간판, 검은 문 G01",
+      "free_tram_zone": "edge - 경계 밖. 블로그 기준 무료트램존 정류장까지 2블록, 일반 트램 정류장 도보 5분",
+      "room_for_4": "2 Bedroom Apartment (Superior/Deluxe Two-Bedroom), 더블 2, 욕실 1",
+      "kitchen": "yes - 가스레인지, 싱크, 냉장고, 전자레인지, 4인 식탁. 4층 정원에 BBQ 공간",
+      "washing_machine": "yes - 객실 내 세탁기+건조기, 손빨래용 작은 싱크",
+      "nearby_supermarket": "같은 건물 아시안마트, Coles 2블록, 퀸빅토리아마켓 도보",
+      "parking": "유료 - 호텔 내 셀프주차 AUD 30/박 (예약사이트 표기)",
+      "price_feb2027": "",
+      "past_price_reference": "2026년 초 블로그: 투베드룸 4박 총 80만원대(약 20만원/박). 1박만 검색하면 매진으로 떠서 2박 이상으로 검색하라는 팁",
+      "why_koreans_like": "신축급 깔끔함+세탁기·건조기+BBQ 정원+실내수영장인데 CBD 아파트호텔보다 저렴, QVM 가까워 장보기 좋음",
+      "downsides": "무료트램존 밖(2블록 걸어야 함). 욕조 없음, 드라이기 약함, 큰 방 창문 좁음, 간판 작아 찾기 어려움, 얼리체크인 불가, 체크아웃 10시. 블로그에 제휴 링크 있음",
+      "google_maps_query": "Lumina Suites 105 Batman St West Melbourne",
+      "sources": [
+        "https://blog.naver.com/hrv0901/224171927493",
+        "https://www.jetstar.com/au/en/hotels/properties/1016579-lumina-suites"
+      ]
+    },
+    {
+      "rank_for_family": 6,
+      "name_ko": "페가수스 아파트호텔",
+      "name_en": "Pegasus Apart'Hotel",
+      "type": "아파트호텔",
+      "address_area": "206 A'Beckett Street, Melbourne VIC 3000 (CBD 북쪽, 퀸빅토리아마켓 약 400m)",
+      "free_tram_zone": "yes/edge - La Trobe St 한 블록 북쪽이지만 QVM 연장구간(William St·Elizabeth St) 정류장 도보권. 한국 블로그는 '무료트램존 안'으로 소개",
+      "room_for_4": "Deluxe Studio(최대 4인, 원룸형) - 블로그 가족(3인) 이용. 2 Bedroom Apartment도 예약사이트에 있음(크기·가격 확인 필요)",
+      "kitchen": "yes - 간이 주방(키치넷), 간단 취사 가능",
+      "washing_machine": "no - 객실 내 없음, 유료 공용 세탁실",
+      "nearby_supermarket": "주변 마트·식당 많음(이름 미기재), 퀸빅토리아마켓 도보 5분",
+      "parking": "유료 - Vrbo 표기 AUD 30/박, 자리 제한 (확인 필요)",
+      "price_feb2027": "",
+      "past_price_reference": "2026년 9월 검색 기준 디럭스 스튜디오 약 16.5만~18만원/박 (Trip.com/아고다, 블로그)",
+      "why_koreans_like": "매일 청소, 24시 리셉션·짐 보관, 실내 온수풀·스파, QVM 가까운데 다른 레지던스보다 저렴 - 2026년 아이 동반 가족 블로그 추천",
+      "downsides": "객실 내 세탁기 없음. 4인이 스튜디오면 비좁음(2베드룸 확인 필요). 간이 주방이라 본격 고기 굽기엔 한계 가능. 플린더스역까지 도보 15분",
+      "google_maps_query": "Pegasus Apart'Hotel 206 A'Beckett St Melbourne",
+      "sources": [
+        "https://blog.naver.com/rntbdld/224415278256",
+        "https://brunch.co.kr/@bok-space/292"
+      ]
+    },
+    {
+      "rank_for_family": 7,
+      "name_ko": "에어비앤비 - 서던크로스역 인근 CBD 서쪽 고층 아파트 (Collins St/Spencer St 일대)",
+      "name_en": "Airbnb-type: high-rise apartment near Southern Cross Station (Collins St / Spencer St, CBD west end)",
+      "type": "에어비앤비 지역/건물 유형 (특정 리스팅 아님)",
+      "address_area": "Collins St 서쪽 끝~Spencer St, 서던크로스역 도보 3분권. 정확한 주소는 도착 약 1주 전 호스트가 알려줌",
+      "free_tram_zone": "yes (CBD 그리드 서쪽 끝, Docklands도 무료존). 스카이버스 터미널 인접",
+      "room_for_4": "2베드룸 리스팅 선택 필요 - 후기 숙소는 사실상 1베드+거실 퓨톤(4번째 인원 추가요금)이었음",
+      "kitchen": "yes - 오븐·식기세척기·전자레인지·대형 냉장고, 한국 양념까지 있던 사례",
+      "washing_machine": "yes (후기 숙소 욕실 안 세탁기) - 리스팅마다 확인 필요",
+      "nearby_supermarket": "확인 필요 (리스팅별)",
+      "parking": "리스팅별 상이 - 확인 필요 (이 일대 '무료주차 포함' 2BR 리스팅도 예약사이트에 보이나 개별 확인 필요)",
+      "price_feb2027": "",
+      "past_price_reference": "2024년 12월 성수기 3인 5박 총 768,973원(수수료·청소비 포함 약 15만원/박)",
+      "why_koreans_like": "무료트램존+서던크로스역(공항버스) 바로 옆, 고층 건물 공용 수영장·짐·사우나, 주방·세탁기로 식비 절약",
+      "downsides": "좋은 매물은 4개월 전에도 거의 마감. 4인 침대 구성 꼭 확인. 주소 늦게 공개, 체크아웃 10시, 키 수령·관리 직원 없음",
+      "google_maps_query": "Southern Cross Station Collins Street Melbourne apartments",
+      "sources": [
+        "https://blog.naver.com/spzhxhvldk/223797282582"
+      ]
+    },
+    {
+      "rank_for_family": 8,
+      "name_ko": "에어비앤비 - 사우스뱅크 야라강변 2베드룸 리버뷰 아파트 (크라운·아쿠아리움 근처)",
+      "name_en": "Airbnb-type: Southbank riverside 2-bedroom river-view apartment (near Crown / SEA LIFE)",
+      "type": "에어비앤비 지역/건물 유형 (특정 리스팅 아님)",
+      "address_area": "Southbank 야라강변(Crown·SEA LIFE 아쿠아리움·플린더스역 건너편)",
+      "free_tram_zone": "mostly no - 사우스뱅크는 대부분 무료존 밖. 다리 건너 Flinders St 쪽 정류장 이용(블로그 숙소는 '바로 앞이 무료트램 노선'이라 했으나 강 북쪽 위치였을 가능성, 주소로 확인 필요)",
+      "room_for_4": "2베드룸 (후기 숙소 91㎡, 침대 2, 욕실 1)",
+      "kitchen": "yes - 풀키친, 넓은 거실",
+      "washing_machine": "확인 필요 (후기에 언급 없음)",
+      "nearby_supermarket": "확인 필요",
+      "parking": "유료 - 건물 지하 주차장 연결(요금 미기재, 확인 필요)",
+      "price_feb2027": "",
+      "past_price_reference": "2024년 1월 블로그 약 USD 200/박",
+      "why_koreans_like": "강 건너 저녁 산책, 창으로 크라운 불기둥(분수) 쇼, NGV·아쿠아리움 가깝고 넓은 2베드룸이 호텔보다 저렴",
+      "downsides": "무료트램존 밖. 건물 낡음, 욕실 1개, 아침 기차 소음, 현관 열쇠 방식, 인기 매물이라 일찍 마감",
+      "google_maps_query": "Southbank Promenade apartments Melbourne",
+      "sources": [
+        "https://blog.naver.com/queenmomi/223317637054"
+      ]
+    }
+  ],
+  "notes": [
+    "무료트램존(Free Tram Zone): CBD 그리드(Flinders St·Spring St·La Trobe St 경계, 서쪽은 Spencer St/Docklands 포함) + 퀸빅토리아마켓 연장구간(Elizabeth St·William St·Victoria St). 사우스뱅크, 멜버른 박물관(칼튼), 세인트킬다는 무료존 밖 → myki 필요. 경계 정류장은 지도·정류장 표지로 확인.",
+    "일정별 동선: QVM은 페가수스·루미나·플래티넘 시티가 가장 가깝고, Southbank/NGV는 클라리온이 강 건너 도보권, 멜버른 박물관은 La Trobe St 쪽(플래티넘 시티)에서 가깝고, 세인트킬다는 CBD에서 트램(유료) 이동.",
+    "2027-02-15~18 날짜 요금이 공개된 출처를 찾지 못함 - 모든 price_feb2027는 공란. 메리톤은 공식 홈페이지 직접 예약이 플랫폼보다 쌌다는 블로그 후기 있음(zmzm5573).",
+    "렌터카: 대부분 CBD 숙소는 유료 주차(AUD 25~40/박)이고 메리톤은 외부 제휴주차장. 15일 늦은 오후 도착 후 바로 시내 반납하면 주차비 절약. 주차장 높이 제한(플래티넘 시티)은 SUV일 경우 확인 필요.",
+    "고기 굽기: 메리톤 후기에서 '이전 투숙객 소고기 냄새', '레인지후드 냄새 하루 감'이 나옴 → 연기 감지기·환기 주의. 루미나(4층 BBQ 정원)와 윈덤(루프탑 BBQ)은 공용 바비큐 공간이 있음.",
+    "한국 근거가 약해 목록에서 뺀 곳: 아디나 아파트먼트 호텔 멜버른(189 Queen St - 2016·2018 네이버 후기와 브런치 글뿐, 최신 실후기 부족), 오크스 멜버른 온 마켓(브런치 글 1건뿐), 퀘스트(네이버 검색 결과 없음), 노보텔 멜버른 센트럴(일반 호텔, 주방 없음). 참고 후보: 시타딘 온 버크(1베드 세탁기·쿡탑, trip_atoz 2025), 키웨스트 스위트(세탁기·실내수영장, 다소 낡음), 브래디 하드웨어 레인(2베드 저가, 방음·청소 아쉬움, 3.3/5), 만트라 사우스뱅크, 멜버른 시티 아파트먼트 호텔.",
+    "brunch @bok-space/292 글은 주소·장단점이 일반론 위주라 1차 근거로만 사용. 네이버 '클라리온' 최신 글 다수는 아고다 제휴 정보글(실숙박 후기 아님) - 2015~2021 실후기 위주로 인용.",
+    "7세 아이 2명+성인 2명이면 '2 Bedroom' 명시 객실을 고르고 침대 구성(퀸+퀸 / 퀸+싱글2) 확인 권장. 스튜디오 '최대 4인'은 소파베드 포함일 가능성이 큼(확인 필요)."
+  ]
+}

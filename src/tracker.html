@@ -75,6 +75,22 @@
   .dday.soon{background:var(--coral-soft); color:var(--coral-ink);}
   .dday.over{background:var(--coral); color:#fff;}
   @media (max-width:560px){ .due-row{grid-template-columns:1fr;} .due-when{justify-content:flex-start; text-align:left;} }
+  details.hotel-box{background:var(--surface); border:1.5px solid var(--line); border-radius:16px; padding:14px 18px; margin-bottom:18px;}
+  details.hotel-box > summary{cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline;}
+  details.hotel-box > summary::-webkit-details-marker{display:none;}
+  details.hotel-box > summary b{font-size:15px;}
+  details.hotel-box > summary span{font-size:12px; color:var(--ink-faint);}
+  details.hotel-box > summary::after{content:"펼치기 ▾"; margin-left:auto; font-size:12px; font-weight:700; color:var(--euca);}
+  details.hotel-box[open] > summary::after{content:"접기 ▴";}
+  .hotel{border-top:1px dashed var(--line); padding:12px 0;}
+  .hotel h4{margin:0; font-size:14px;}
+  .hotel h4 i{font-style:normal; font-size:10.5px; font-weight:800; background:var(--euca); color:#fff; border-radius:999px; padding:2px 8px; margin-right:6px;}
+  .hotel .en{font-size:11.5px; color:var(--ink-faint);}
+  .hotel dl{margin:8px 0 0; display:grid; grid-template-columns:auto 1fr; gap:4px 10px; font-size:12px; line-height:1.5;}
+  .hotel dt{color:var(--ink-faint); font-weight:700; white-space:nowrap;}
+  .hotel dd{margin:0; color:var(--ink-soft); overflow-wrap:anywhere;}
+  .hotel dd a{color:var(--euca-ink);}
+  .hotel-notes{margin:10px 0 0; padding-left:18px; font-size:12px; color:var(--ink-soft); line-height:1.6;}
   .progress-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:18px;}
   .progress-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
   .progress-top b{font-family:'Bricolage Grotesque',serif; font-size:20px;}
@@ -173,11 +189,16 @@
         </div>
         <div class="due-row">
           <div class="due-what"><b>아폴로베이 숙소 · 씨페어러스 겟어웨이</b><span>2/14~2/15 1박 · 트립닷컴 · 44만원 온라인 사전결제 완료</span></div>
-          <div class="due-when">취소 규정은 트립닷컴 예약 확인서 확인</div>
+          <div class="due-when" data-due="2027-02-06">2027.2.6(토)까지 무료 취소</div>
           <p>6080 Great Ocean Rd, Apollo Bay. 체크인 15:00, 체크아웃 10:00(숙소 안내 기준). 해변으로 바로 이어지는 언덕 위 숙소라 멜버른 공항에서 렌터카로 가요.</p>
         </div>
         <p class="due-foot">마감 시각과 수수료는 예약 확인서와 항공사 안내에서 한 번 더 확인하세요.</p>
       </div>
+      <details class="hotel-box">
+        <summary><b>멜버른 숙소 후보 (2/15~2/18, 3박)</b><span>무료 트램존 · 주방 · 4인 기준, 한국인 후기 순</span></summary>
+        <div id="mel-hotels"></div>
+        <ul class="hotel-notes" id="mel-hotel-notes"></ul>
+      </details>
       <div class="progress-card">
         <div class="progress-top"><span style="font-size:13px; color:var(--ink-soft); font-weight:700;">예약 진행률</span><b id="progress-text">0 / 0 완료</b></div>
         <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
@@ -334,7 +355,21 @@
     catch(e){ /* keep local state */ }
   }
 
+  function renderHotels(){
+    var d = window.MEL_HOTELS || {hotels:[], notes:[]}, el = document.getElementById("mel-hotels");
+    if (!el) return;
+    var rows = [["무료 트램존","free_tram_zone"],["4인 객실","room_for_4"],["주방","kitchen"],["세탁기","washing_machine"],["마트","nearby_supermarket"],["주차","parking"],["참고 가격","past_price_reference"],["좋은 점","why_koreans_like"],["아쉬운 점","downsides"]];
+    el.innerHTML = (d.hotels||[]).map(function(h){
+      var src = (h.sources||[]).map(function(u, i){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+(i+1)+'</a>'; }).join(" · ");
+      return '<div class="hotel"><h4><i>'+esc(h.rank_for_family)+'</i>'+esc(h.name_ko)+'</h4><span class="en">'+esc(h.name_en)+' · '+esc(h.address_area)+'</span><dl>'
+        + rows.map(function(r){ return h[r[1]] ? '<dt>'+r[0]+'</dt><dd>'+esc(h[r[1]])+'</dd>' : ''; }).join("")
+        + '<dt>링크</dt><dd><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.google_maps_query||h.name_en)+'" target="_blank" rel="noopener">구글 지도</a>'+(src?' · 후기 '+src:'')+'</dd></dl></div>';
+    }).join("");
+    document.getElementById("mel-hotel-notes").innerHTML = (d.notes||[]).map(function(n){ return '<li>'+esc(n)+'</li>'; }).join("");
+  }
+
   async function init(){
+    renderHotels();
     // 보험 증권번호 등은 서버에 올리지 않고 이 기기에만 저장
     try { state.fields = JSON.parse(localStorage.getItem("au_fields")||"{}"); } catch(e){}
     renderBooking();
