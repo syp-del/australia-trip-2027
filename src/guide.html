@@ -187,6 +187,27 @@
   .scard .sreg{font-size:10.5px; font-weight:700; color:var(--ink-faint);}
   .shop-card .shop-img{display:inline-block; margin-top:6px; font-size:11.5px; font-weight:700; color:var(--ocean); text-decoration:none;}
   .more-btn{display:block; margin:18px auto 0; font:inherit; font-size:13px; font-weight:800; padding:11px 22px; border-radius:999px; border:1.5px solid var(--ocean); background:var(--surface); color:var(--ocean); cursor:pointer;}
+  details.buy-rules{background:var(--ochre-soft); border-radius:12px; padding:12px 15px; margin-bottom:12px;}
+  details.buy-rules summary{cursor:pointer; font-size:13px; font-weight:800; color:var(--ochre);}
+  details.buy-rules ul{margin:10px 0 0; padding-left:18px; font-size:12.5px; line-height:1.65; color:var(--ink);}
+  .buy-legend{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 6px;}
+  .cmp{font-size:10.5px; font-weight:800; padding:2px 9px; border-radius:999px;}
+  .cmp.good{background:var(--euca-soft); color:var(--euca-ink);}
+  .cmp.shilla{background:var(--ocean-soft); color:var(--ocean);}
+  .cmp.same{background:var(--gold-soft); color:var(--gold);}
+  .cmp.chk{background:var(--bg); color:var(--ink-faint); border:1px solid var(--line);}
+  .tagmini{font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--surface-alt); color:var(--ink-soft);}
+  .tagmini.muted{opacity:.7;}
+  details.buy-card{background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px;}
+  details.buy-card summary{cursor:pointer; list-style:none; display:flex; flex-direction:column; gap:5px;}
+  details.buy-card summary::-webkit-details-marker{display:none;}
+  details.buy-card summary b{font-size:13.5px;}
+  details.buy-card summary > span{font-size:12px; color:var(--ink-soft); line-height:1.5;}
+  .buy-tags{display:flex; flex-wrap:wrap; gap:5px;}
+  details.buy-card dl{margin:10px 0 0; display:grid; grid-template-columns:auto 1fr; gap:5px 10px; font-size:12px; line-height:1.5; border-top:1px dashed var(--line); padding-top:10px;}
+  details.buy-card dt{color:var(--ink-faint); font-weight:700;}
+  details.buy-card dd{margin:0; color:var(--ink-soft); overflow-wrap:anywhere;}
+  details.buy-card dd a{color:var(--ocean);}
   .lv.mine{background:var(--ocean-soft); color:var(--ocean);}
   .card-actions{display:flex; align-items:center; gap:6px;}
   .del-btn{font:inherit; font-size:11px; font-weight:700; color:var(--ink-faint); background:none; border:1.5px solid var(--line); border-radius:999px; padding:4px 10px; cursor:pointer;}
@@ -447,6 +468,23 @@
       <div class="subhead">아이(7세) 동반이면 추가로</div>
       <div class="shop-grid" id="mart-kids"></div>
       <div class="note-box"><b>UGG 부츠 주의:</b> 정품가는 약 AU$120~200. $50~70 이하는 가품 의심. 마트에선 안 팔고 UGG Australia·EMU Australia 정식매장에서 구매하세요.<br><b>마누카 허니:</b> UMF(또는 MGO) 등급 표기를 확인하세요. UMF 20+ 이상은 전체 생산량의 1% 미만이라 고가예요.</div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <span class="eyebrow2">한국인이 많이 사는 것 · 신라면세점과 비교</span>
+        <h2>어디서 사는 게 나을까</h2>
+        <p>품목마다 호주와 인천공항 신라면세점(임직원 다이아몬드 기준) 중 어디가 나은지 표시했어요. 카드를 누르면 구매처·가격·비교 이유가 펼쳐져요.</p>
+      </div>
+      <details class="buy-rules"><summary>구매처 정하기 전에 꼭 볼 규칙 (면세 한도 · 세금 환급 · 신라 등급)</summary><ul id="buy-rules"></ul></details>
+      <div class="buy-legend"><span class="cmp good">호주가 유리</span><span class="cmp shilla">면세점이 유리할 수 있음</span><span class="cmp same">비슷</span><span class="cmp chk">확인 필요</span></div>
+      <div class="subhead">호주가 상대적으로 저렴해서 많이 사는 것</div>
+      <div class="shop-grid" id="buy-cheap"></div>
+      <div class="subhead">명품 쇼핑</div>
+      <div class="shop-grid" id="buy-luxury"></div>
+      <div class="subhead">많이 사 오는 기념품 · 선물</div>
+      <div class="shop-grid" id="buy-common"></div>
+      <p class="basics-src" id="buy-asof"></p>
     </section>
 
     <section>
@@ -1149,6 +1187,28 @@
     renderFood();
   };
 
+  // 쇼핑 리스트(data/shopping.json): 호주 vs 인천공항 신라면세점 비교
+  var BUY_CMP = {"호주가 유리":"good", "면세점이 유리할 수 있음":"shilla", "비슷":"same", "확인 필요":"chk"};
+  function renderBuy(){
+    var data = window.GUIDE_SHOPPING || {items:[], rules:[]};
+    document.getElementById("buy-rules").innerHTML = (data.rules||[]).map(function(r){ return '<li>'+esc(r)+'</li>'; }).join("");
+    ["cheap","luxury","common"].forEach(function(cat){
+      document.getElementById("buy-"+cat).innerHTML = (data.items||[]).filter(function(it){ return it.cat===cat; }).map(function(it){
+        var cls = BUY_CMP[it.compare] || "chk";
+        var shilla = it.shilla===true ? '<span class="tagmini">신라면세점 취급</span>' : it.shilla===false ? '<span class="tagmini muted">신라 미취급</span>' : '';
+        return '<details class="buy-card"><summary>'
+          + '<b>'+esc(it.item)+'</b><span>'+esc(it.desc)+'</span>'
+          + '<span class="buy-tags"><span class="cmp '+cls+'">'+esc(it.compare)+'</span>'+shilla+'</span></summary>'
+          + '<dl>'
+          + (it.where ? '<dt>어디서</dt><dd>'+esc(it.where)+'</dd>' : '')
+          + (it.price ? '<dt>가격</dt><dd>'+esc(it.price)+'</dd>' : '')
+          + (it.note ? '<dt>비고</dt><dd>'+esc(it.note)+'</dd>' : '')
+          + (it.src ? '<dt>출처</dt><dd><a href="'+esc(it.src)+'" target="_blank" rel="noopener">보기</a> · <a href="'+imgLink(it.item.replace(/\(.*?\)/g,""))+'" target="_blank" rel="noopener">사진 보기</a></dd>' : '')
+          + '</dl></details>';
+      }).join("");
+    });
+    document.getElementById("buy-asof").textContent = "조사 기준 "+(data.asof||"")+" · 가격은 블로그·매장 자료 기준이라 환율과 세일에 따라 달라요. 임직원 할인율은 공개 자료가 없어 사내 기준으로 확인하세요.";
+  }
   function renderShop(arr, elId){
     document.getElementById(elId).innerHTML = arr.map(function(m){
       var pic = m.id && PHOTOS[m.id] ? '<img class="sph" src="img/'+m.id+'.jpg" alt="'+esc(m.item)+'" loading="lazy">' : '<span class="sic">'+svgUse(m.icon)+'</span>';
@@ -1243,6 +1303,7 @@
   renderShop(MART_BEAUTY, "mart-beauty");
   renderShop(MART_KIDS, "mart-kids");
   renderShop(MART_SPOTS, "mart-spots");
+  renderBuy();
   renderShop(BRING, "bring-grid");
   emitGuideChange();
 })();
