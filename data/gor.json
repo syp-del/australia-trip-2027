@@ -1,0 +1,613 @@
+{
+ "items": [
+  {
+   "id": "bells_beach",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-wave",
+   "title": "벨스 비치 (Bells Beach)",
+   "sub": "토키 · 2/14 가는 길",
+   "desc": "세계적인 서핑 대회가 열리는 해변으로, 절벽 위 전망대에서 서퍼들을 구경하기 좋습니다. 아이들은 전망만 보는 짧은 정차로 충분합니다.",
+   "q": "Bells Beach",
+   "badge": "추천",
+   "hours": "상시 개방",
+   "closed": [],
+   "price": "무료",
+   "note": "토키 시내에서 차로 약 10분. 전망대 주차장에서 10~15분이면 충분. 파도가 강한 서핑 해변이라 아이 물놀이용은 아님. 바람이 매우 강하니 겉옷 준비(한국 블로그 후기).",
+   "src": "https://blog.naver.com/deulmu/223833343587",
+   "verified": "secondary",
+   "tags": [
+    "전망",
+    "드라이브",
+    "무료"
+   ]
+  },
+  {
+   "id": "split_point_lighthouse",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-bridge2",
+   "title": "스플릿 포인트 등대 (Split Point Lighthouse)",
+   "sub": "에어리스 인렛 · 2/14 가는 길",
+   "desc": "1891년에 지어진 흰 몸체·빨간 지붕의 등대로, 앞바다의 이글록(Eagle Rock) 바위와 함께 그레이트 오션로드다운 첫 풍경을 볼 수 있습니다. 등대 내부 투어는 5세 이상 어린이 참여 가능.",
+   "q": "Split Point Lighthouse",
+   "badge": "추천",
+   "hours": "매일 운영(날씨에 따라 변동), 투어 30분 간격 출발 — 정확한 시간 확인 필요",
+   "closed": [],
+   "price": "확인 필요(내부 투어 유료, 외부 산책로·전망은 무료)",
+   "note": "토키에서 약 30분. 외부 전망만 보면 20~30분. 등대 앞 절벽 바람이 강하고 일부 전망대 펜스 바로 아래가 낭떠러지라 아이 손 잡기. 내부 투어 요금·시간은 splitpointlighthouse.com.au에서 확인.",
+   "src": "https://blog.naver.com/euneunhameul/224141430214",
+   "verified": "secondary",
+   "tags": [
+    "전망",
+    "포토스팟",
+    "드라이브"
+   ]
+  },
+  {
+   "id": "memorial_arch",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-bridge2",
+   "title": "메모리얼 아치 (Great Ocean Road Memorial Arch, Eastern View)",
+   "sub": "이스턴뷰 · 2/14 가는 길",
+   "desc": "그레이트 오션로드를 만든 1차 세계대전 귀환 군인을 기리는 상징적인 나무 아치로, 거의 모든 한국 투어·자유여행 후기에 등장하는 인증샷 장소입니다. 바로 앞 해변도 잠깐 볼 수 있습니다.",
+   "q": "Great Ocean Road Memorial Arch",
+   "badge": "추천",
+   "hours": "상시 개방",
+   "closed": [],
+   "price": "무료",
+   "note": "스플릿 포인트에서 약 10분. 10~15분 정차. 도로변 갓길 주차장이라 차가 많고, 아이와 도로 건널 때 각별히 주의.",
+   "src": "https://blog.naver.com/donggriii-/224185707874",
+   "verified": "secondary",
+   "tags": [
+    "포토스팟",
+    "무료",
+    "드라이브"
+   ]
+  },
+  {
+   "id": "lorne_foreshore",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-wave",
+   "title": "로른 해변·놀이터·씨배스 (Lorne Foreshore Playground & Sea Baths)",
+   "sub": "로른 · 2/14 가는 길",
+   "desc": "Mountjoy Parade 해변가에 배와 부두 모양 놀이터, 넓은 잔디, 바비큐 시설이 있고 옆 Lorne Sea Baths에는 트램펄린·미니골프가 있어 장거리 운전 중 아이들 휴식 장소로 좋습니다. 한국 가족 여행 후기에서도 놀이터와 카페 거리가 언급됩니다.",
+   "q": "Lorne Foreshore Playground & Sea Baths",
+   "badge": "추천",
+   "hours": "놀이터 상시 개방 / 씨배스 시설 시간 확인 필요",
+   "closed": [],
+   "price": "놀이터 무료 / 트램펄린 약 A$5(10분) — 확인 필요",
+   "note": "메모리얼 아치에서 약 20분. 30~60분. 해변 순찰 여부·시간은 확인 필요. 여름 주말엔 주차가 붐빔.",
+   "src": "https://blog.naver.com/euneunhameul/224141430214",
+   "verified": "secondary",
+   "tags": [
+    "놀이터",
+    "수영",
+    "피크닉"
+   ]
+  },
+  {
+   "id": "teddys_lookout",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-bridge2",
+   "title": "테디스 룩아웃 (Teddy's Lookout)",
+   "sub": "로른 · 2/14 가는 길",
+   "desc": "로른 언덕 위에서 구불구불한 그레이트 오션로드와 바다, 숲이 한눈에 보이는 대표 전망대로, 대형 투어버스가 적어 한적합니다. 주차장에서 가까워 아이들도 쉽게 갈 수 있습니다.",
+   "q": "Teddy's Lookout",
+   "badge": "추천",
+   "hours": "상시 개방",
+   "closed": [],
+   "price": "무료",
+   "note": "로른 시내에서 차로 약 5분(George St 끝). 15~20분. 올라가는 길이 매우 가파르다는 후기 있음. 바람 강함.",
+   "src": "https://blog.naver.com/deulmu/223833343587",
+   "verified": "secondary",
+   "tags": [
+    "전망",
+    "무료",
+    "드라이브"
+   ]
+  },
+  {
+   "id": "erskine_falls",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-leaf",
+   "title": "어스킨 폭포 (Erskine Falls)",
+   "sub": "로른 · 2/14 가는 길",
+   "desc": "로른 내륙 숲속 약 30m 높이 폭포로, 양치식물 숲 분위기가 좋습니다. 다만 폭포 아래까지는 계단이 많아 시간 여유가 있을 때만 추천합니다.",
+   "q": "Erskine Falls",
+   "badge": "추천",
+   "hours": "상시 개방(기상·도로 상황에 따라 폐쇄 가능)",
+   "closed": [],
+   "price": "무료",
+   "note": "로른에서 내륙으로 차로 약 15분(편도). 첫 전망대는 왕복 300m·약 15분, 폭포 아래 두 번째 전망대는 230~300계단(자료마다 다름)으로 가파름. 2/14 일정이 늦어지면 생략 권장. 여름철 숲길 뱀 주의.",
+   "src": "https://blog.naver.com/euneunhameul/224141430214",
+   "verified": "secondary",
+   "tags": [
+    "산책",
+    "전망",
+    "무료"
+   ]
+  },
+  {
+   "id": "apollo_bay_beach",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-wave",
+   "title": "아폴로베이 해변·포쇼어 놀이터 (Apollo Bay Beach & Foreshore Playground)",
+   "sub": "아폴로베이 · 2/14 저녁·2/15 아침",
+   "desc": "시내 바로 앞 넓은 모래사장과 모험 놀이터·스케이트파크·피크닉 시설이 있는 포쇼어 공원으로, 저녁 산책이나 아침 모래놀이에 딱 좋습니다. 항구 쪽 남쪽 끝이 가장 잔잔해 어린이에게 적합합니다.",
+   "q": "Apollo Bay Beach & Foreshore Playground",
+   "badge": "추천",
+   "hours": "상시 개방",
+   "closed": [],
+   "price": "무료",
+   "note": "숙소(스킨스크릭)에서 차로 약 5~7분. 30~60분. 2026–27 시즌 구조대 순찰은 주말·공휴일만(일요일 10:00–16:00, 토요일 오후) — 2/14 저녁과 2/15(월) 아침은 순찰 없음. 물에는 발만 담그는 정도 권장, 깃발 사이에서만 수영.",
+   "src": "https://blog.naver.com/bjhlove73/222205165792",
+   "verified": "secondary",
+   "tags": [
+    "놀이터",
+    "수영",
+    "산책"
+   ]
+  },
+  {
+   "id": "apollo_bay_harbour",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-wave",
+   "title": "아폴로베이 항구·마더스 비치 (Apollo Bay Harbour & Mothers Beach)",
+   "sub": "아폴로베이 · 2/14 저녁·2/15 아침",
+   "desc": "어선이 드나드는 작은 항구와, 방파제 안쪽이라 잔잔해 현지 가족들이 많이 찾는 '마더스 비치'가 있습니다. 아침 산책 겸 배 구경하기 좋습니다.",
+   "q": "Apollo Bay Harbour & Mothers Beach",
+   "badge": "추천",
+   "hours": "상시 개방(공사 구역 제외)",
+   "closed": [],
+   "price": "무료",
+   "note": "시내 남쪽 끝, 도보 가능. 20~40분. 항구 재개발 공사(2026년 8월 착공, 2027년 중반 완공 목표)로 일부 구역이 막혀 있을 수 있음 — 확인 필요. 순찰 없는 해변.",
+   "src": "https://tothotornot.com/apollo-bay/",
+   "verified": "secondary",
+   "tags": [
+    "산책",
+    "무료",
+    "전망"
+   ]
+  },
+  {
+   "id": "marriners_lookout",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-sunset",
+   "title": "매리너스 룩아웃 (Marriners Lookout)",
+   "sub": "아폴로베이 · 2/14 저녁·2/15 아침",
+   "desc": "언덕 위에서 아폴로베이 마을과 해변, 항구가 한눈에 내려다보이는 전망대로, 한국 후기에서 '아폴로베이에서 1박한다면 꼭' 가볼 곳으로 꼽힙니다. 행글라이더 이륙 지점이기도 합니다.",
+   "q": "Marriners Lookout",
+   "badge": "추천",
+   "hours": "상시 개방",
+   "closed": [],
+   "price": "무료",
+   "note": "숙소에서 차로 약 5분(시내 동쪽 언덕, 좁고 가파른 도로 — 대형버스 불가). 주차장에서 약 10분 오르막(왕복 20~30분). 길에 말똥 주의 후기. 일몰 시간대(2월 중순 약 20시 20~30분, 확인 필요) 또는 아침에 추천.",
+   "src": "https://blog.naver.com/mellina17/223482830136",
+   "verified": "secondary",
+   "tags": [
+    "노을",
+    "전망",
+    "무료"
+   ]
+  },
+  {
+   "id": "wildlife_wonders",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-koala",
+   "title": "와일드라이프 원더스 (Wildlife Wonders)",
+   "sub": "아폴로베이 · 2/15 운전하는 날",
+   "desc": "포식자 차단 울타리 안 자연 보호구역을 생태 가이드와 75분 동안 걸으며 코알라·캥거루·왈라비·에뮤 등을 보는 투어로, 한국 후기에서 코알라 약 10마리와 캥거루 무리를 봤다는 글이 있습니다. 어린 아이에게 추천되는 투어입니다.",
+   "q": "Wildlife Wonders",
+   "badge": "추천",
+   "hours": "매일 09:30–15:30(투어 출발 시간은 예약 페이지에서 확인)",
+   "closed": [],
+   "price": "Walk with Wildlife 투어 성인 A$59부터(예약 사이트 표기) — 아동·가족 요금 확인 필요, 3세 이하 무료",
+   "note": "아폴로베이 시내에서 서쪽으로 약 7분(475 Great Ocean Rd). 75분 투어 + 이동 포함 약 1시간 40분. 여름엔 사전 예약 권장. 황혼 투어(Dusk Discovery)는 수·금·토만 운영이라 2/14(일)는 불가. 2/15 오전 첫 투어를 하면 12사도 도착이 늦어지니 Maits Rest·등대길 코알라와 중 택1 권장.",
+   "src": "https://blog.naver.com/jjm_mjjj/223271281247",
+   "verified": "secondary",
+   "tags": [
+    "동물",
+    "체험",
+    "예약"
+   ]
+  },
+  {
+   "id": "maits_rest",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-leaf",
+   "title": "메이츠 레스트 열대우림 산책로 (Maits Rest Rainforest Walk)",
+   "sub": "그레이트 오트웨이 국립공원 · 2/15 운전하는 날",
+   "desc": "거대한 머틀 비치 나무와 나무고사리 사이를 데크길로 한 바퀴 도는 800m 순환 산책로로, 한국 투어 후기마다 등장합니다. 길이 평탄해 아이들도 쉽게 걷습니다.",
+   "q": "Maits Rest Rainforest Walk",
+   "badge": "추천",
+   "hours": "상시 개방",
+   "closed": [],
+   "price": "무료",
+   "note": "아폴로베이에서 서쪽으로 약 20분(12사도 가는 길 위). 20~30분. 주차장이 작은 편. 여름철 숲길 뱀 주의, 데크 밖으로 나가지 않기.",
+   "src": "https://blog.naver.com/mong__ah/224345198199",
+   "verified": "secondary",
+   "tags": [
+    "산책",
+    "무료",
+    "가족추천"
+   ]
+  },
+  {
+   "id": "lighthouse_road_koalas",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-koala",
+   "title": "케이프 오트웨이 등대길 야생 코알라 (Lighthouse Road koalas)",
+   "sub": "케이프 오트웨이 · 2/15 운전하는 날",
+   "desc": "케이프 오트웨이 등대로 가는 Lighthouse Road 양옆 유칼립투스 숲에서 차창 밖으로 야생 코알라를 자주 볼 수 있다는 한국 후기가 많습니다. 케넷리버에서 못 봤다면 대안이 됩니다.",
+   "q": "Lighthouse Road koalas",
+   "badge": "추천",
+   "hours": "상시 개방",
+   "closed": [],
+   "price": "무료",
+   "note": "Great Ocean Rd에서 Lighthouse Rd로 진입(Maits Rest에서 약 5분). 등대까지 안 가고 코알라만 보고 돌아오면 왕복 30~40분. 좁은 도로라 갓길 정차 시 뒤차·맞은편 차량 주의. 못 보는 날도 있음.",
+   "src": "https://blog.naver.com/kim-going/223180136802",
+   "verified": "secondary",
+   "tags": [
+    "동물",
+    "드라이브",
+    "무료"
+   ]
+  },
+  {
+   "id": "cape_otway_lightstation",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-bridge2",
+   "title": "케이프 오트웨이 등대 (Cape Otway Lightstation)",
+   "sub": "케이프 오트웨이 · 2/15 운전하는 날",
+   "desc": "1848년에 세워진 호주 본토에서 가장 오래된 등대 단지로, 역사 해설과 카페가 있습니다. 다만 현재 등대 타워는 보존 공사로 출입 불가라 시간 대비 만족도는 확인이 필요합니다.",
+   "q": "Cape Otway Lightstation",
+   "badge": "추천",
+   "hours": "금–화 09:30–16:30 (마지막 입장 16:00)",
+   "closed": [
+    "수",
+    "목"
+   ],
+   "price": "현재 할인가 성인 A$11 / 아동(5–16) A$5 / 가족 A$28 (정상가 22/9/56, 5세 미만 무료) — 2027년 2월 요금 확인 필요",
+   "note": "아폴로베이에서 약 35~45분(편도). 관람 포함 최소 1.5~2시간 이상 걸려 2/15 일정에는 빠듯 — 시간 여유 있을 때만. 2/15은 월요일이라 운영일. 강풍 주의.",
+   "src": "https://blog.naver.com/kim-going/223180136802",
+   "verified": "secondary",
+   "tags": [
+    "전망",
+    "체험",
+    "렌터카"
+   ]
+  },
+  {
+   "id": "gibson_steps",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-wave",
+   "title": "깁슨 스텝스 (Gibson Steps)",
+   "sub": "프린스타운 · 2/15 운전하는 날",
+   "desc": "절벽을 깎아 만든 계단으로 해변에 내려가 바다 위에 솟은 거대한 바위(Gog & Magog)를 아래에서 올려다볼 수 있는 곳입니다. 12사도 바로 동쪽이라 서쪽으로 갈 때 먼저 들르게 됩니다.",
+   "q": "Gibson Steps",
+   "badge": "추천",
+   "hours": "상시 개방(해변 계단은 날씨·조수·안전 상황에 따라 폐쇄)",
+   "closed": [],
+   "price": "무료",
+   "note": "12사도 방문자센터에서 차로 약 2분, 걸어서는 왕복 약 2.2km·1시간. 계단 86~89개(자료마다 다름). 낙석으로 해변 접근이 폐쇄된 적이 있어 당일 현장 안내판 확인 필요. 파도가 절벽까지 차오를 수 있으니 만조·높은 파도 때는 내려가지 않기. 12사도 예약 시스템 적용 안 됨.",
+   "src": "https://blog.naver.com/eyes_cat/223839827522",
+   "verified": "secondary",
+   "tags": [
+    "전망",
+    "산책",
+    "무료"
+   ]
+  },
+  {
+   "id": "loch_ard_gorge",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-wave",
+   "title": "로크 아드 고지 (Loch Ard Gorge)",
+   "sub": "포트캠벨 국립공원 · 2/15 운전하는 날",
+   "desc": "1878년 난파선 생존자 이야기가 남아 있는 좁은 협곡과 에메랄드빛 만으로, 주변에 Tom & Eva 전망대·레이저백 등 짧은 전망 산책로가 모여 있습니다. 12사도 예약과 무관하게 자유 방문입니다.",
+   "q": "Loch Ard Gorge",
+   "badge": "추천",
+   "hours": "상시 개방",
+   "closed": [],
+   "price": "무료",
+   "note": "12사도에서 차로 약 5~7분. 30~50분(Geology Walk 1km·약 40분이 가족용). 협곡 해변으로 내려가는 계단은 낙석 위험으로 폐쇄 중이었고 2026년 10월 재개방 목표였음 — 확인 필요. 주차장 근처 바늘두더지 목격 후기 있음.",
+   "src": "https://blog.naver.com/donggriii-/224185707874",
+   "verified": "secondary",
+   "tags": [
+    "전망",
+    "산책",
+    "무료"
+   ]
+  },
+  {
+   "id": "port_campbell_town",
+   "kind": "place",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-wave",
+   "title": "포트캠벨 마을·해변·제티 (Port Campbell Beach & Jetty)",
+   "sub": "포트캠벨 · 2/15 운전하는 날",
+   "desc": "12사도 서쪽의 작은 바닷가 마을로, 만 안쪽 작은 해변과 제티를 보며 점심·아이스크림 휴식을 하기 좋습니다. 한국 후기에서 '하루만 머물기 아까운 동네'로 소개됩니다.",
+   "q": "Port Campbell Beach & Jetty",
+   "badge": "추천",
+   "hours": "상시 개방",
+   "closed": [],
+   "price": "무료",
+   "note": "로크아드에서 약 5분. 30~60분(식사 포함). 해변 순찰 여부 확인 필요. 여기서 내륙 경로(Timboon/Colac 방면)로 멜버른 귀환.",
+   "src": "https://blog.naver.com/eurylove/223448759901",
+   "verified": "secondary",
+   "tags": [
+    "산책",
+    "수영",
+    "피크닉"
+   ]
+  },
+  {
+   "id": "apollo_bay_bakery",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-croissant",
+   "title": "아폴로베이 베이커리 — 가리비 파이 (Apollo Bay Bakery, Scallop Pie)",
+   "sig": "아폴로베이 · 2/14 저녁·2/15 아침",
+   "desc": "배스 해협 가리비를 넣은 '스캘럽 파이'(커리 또는 모르네이 소스)로 유명한 빵집으로, 한국 블로그 후기가 30건 이상일 정도로 필수 코스입니다. 평은 '꼭 먹어볼 만' ~ '그냥 그렇다'로 갈리니 아이들에겐 일반 미트파이·소시지롤·라밍턴을 함께 추천합니다.",
+   "q": "Apollo Bay Bakery",
+   "badge": "추천",
+   "hours": "매일 06:00–16:00 (Time Out 기준, 확인 필요)",
+   "closed": [],
+   "price": "파이 1개 대략 A$10 안팎 — 확인 필요",
+   "note": "125 Great Ocean Rd. 매장 좌석이 거의 없어 포장 후 해변에서 먹는 후기가 많음. 오후엔 품절 사례 있음 → 2/15 아침 체크아웃 후 들러 점심용까지 사두기 추천. 식으면 비린내가 난다는 후기 — 따뜻할 때 먹기.",
+   "src": "https://blog.naver.com/dongwook715/223487182075",
+   "verified": "secondary"
+  },
+  {
+   "id": "apollo_bay_fishermens_coop",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-ribs",
+   "title": "아폴로베이 피셔맨스 코업 — 피시앤칩스 (Apollo Bay Fishermen's Co-op)",
+   "sig": "아폴로베이 · 2/14 가는 길",
+   "desc": "현지 어부들이 잡은 생선(주로 검머리상어 gummy shark)으로 튀기는 피시앤칩스 집으로, 한국 후기에서 '인생 피시앤칩스', '호주 최고'라는 평이 있습니다. 오징어튀김(칼라마리)도 추천.",
+   "q": "Apollo Bay Fishermen's Co-op",
+   "badge": "추천",
+   "hours": "화–일 11:00–19:00 (임시 매장)",
+   "closed": [
+    "월"
+   ],
+   "price": "확인 필요",
+   "note": "항구 재개발로 원래 항구 매장이 2025년 10월 문을 닫고 임시 매장(18 Pascoe St)에서 영업 중 — 위치·시간 변동 가능, 전화 03 5237 6766로 확인. 2/14(일)은 19:00에 닫으니 18:30 전 주문 권장, 2/15(월)은 휴무. 포장해서 해변 벤치에서 먹기 좋음(갈매기 주의).",
+   "src": "https://blog.naver.com/xmaseve12/224387180622",
+   "verified": "secondary"
+  },
+  {
+   "id": "dooleys_ice_cream",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-honey",
+   "title": "둘리스 아이스크림 (Dooley's Premium Ice Cream)",
+   "sig": "아폴로베이 · 2/14 저녁·2/15 아침",
+   "desc": "수상 경력이 벽을 가득 채운 아폴로베이 젤라또 가게로, 한국 후기에서 '지나간다면 꼭 들러야 할 곳'으로 추천됩니다. 베지마이트 맛 등 특이한 맛도 있어 아이들 간식으로 좋습니다.",
+   "q": "Dooley's Premium Ice Cream",
+   "badge": "추천",
+   "hours": "확인 필요",
+   "closed": [],
+   "price": "1스쿱 약 A$7.50, 2스쿱 약 A$10.50 (한국 블로그 2026년 기준)",
+   "note": "주소가 자료마다 다름(89 Great Ocean Rd 또는 157 Great Ocean Rd) — 지도에서 확인. 저녁 산책 후 디저트로.",
+   "src": "https://blog.naver.com/xmaseve12/224387180622",
+   "verified": "secondary"
+  },
+  {
+   "id": "gor_brewhouse",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-ribs",
+   "title": "그레이트 오션로드 브루하우스 (Great Ocean Road Brewhouse)",
+   "sig": "아폴로베이 · 2/14 가는 길",
+   "desc": "해변 앞 넓은 로컬 펍으로 치킨 파르마·피시앤칩스와 수제 맥주가 인기이며, 공간이 넓어 아이 동반 가족이 많이 찾습니다. 피셔맨스 코업이 문을 닫는 19시 이후 저녁 대안.",
+   "q": "Great Ocean Road Brewhouse",
+   "badge": "추천",
+   "hours": "매일 11:00부터 (마감 확인 필요 — 한국 후기는 밤 10~11시까지)",
+   "closed": [],
+   "price": "맥주 파인트 약 A$10 (한국 블로그 기준), 식사 가격 확인 필요",
+   "note": "29 Great Ocean Rd. 카운터 주문 방식. 키즈 메뉴는 확인 필요(근처 Apollo Bay Hotel은 키즈 메뉴 있음).",
+   "src": "https://blog.naver.com/xmaseve12/224387180622",
+   "verified": "secondary"
+  },
+  {
+   "id": "kafe_koala",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-coffee",
+   "title": "카페 코알라 (Kafe Koala & General Store)",
+   "sig": "케넷리버 · 2/14 가는 길",
+   "desc": "케넷리버 코알라 산책로 입구에 있는 카페 겸 잡화점으로, 화장실·간식·커피를 해결하며 코알라 산책 전후로 쉬기 좋습니다. 한국 후기에서 '파이 맛집'으로 소개된 글이 있습니다.",
+   "q": "Kafe Koala & General Store",
+   "badge": "추천",
+   "hours": "일 08:00(또는 08:30)–17:00, 월–목 09:00–17:00, 금 09:00–18:00, 토 08:00–18:00 (자료마다 약간 다름, 확인 필요)",
+   "closed": [],
+   "price": "확인 필요",
+   "note": "케넷리버 코알라 산책로 바로 옆이라 주차 기준점으로 사용. 2/14 도착이 17시 이후면 문 닫았을 수 있음. 일부 목록에 '임시 휴업' 표기가 있어 확인 필요.",
+   "src": "https://blog.naver.com/cloudiasky/223485030960",
+   "verified": "secondary"
+  },
+  {
+   "id": "gor_chocolaterie",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-honey",
+   "title": "그레이트 오션로드 초콜릿 공장 & 아이스크림 (Great Ocean Road Chocolaterie & Ice Creamery)",
+   "sig": "벨브레(토키 인근) · 2/14 가는 길",
+   "desc": "토키를 지나 그레이트 오션로드 초입에 있는 대형 초콜릿·아이스크림 가게로, 한국 후기에서 '그레이트 오션로드 필수 코스'로 소개됩니다. 아이들 간식·화장실 휴식에 좋습니다.",
+   "q": "Great Ocean Road Chocolaterie & Ice Creamery",
+   "badge": "추천",
+   "hours": "매일 09:00–17:00 (크리스마스 휴무)",
+   "closed": [],
+   "price": "무료 입장, 구매 가격 확인 필요",
+   "note": "1200 Great Ocean Rd, Bellbrae — 토키와 벨스비치 사이, 경로상 정차 가능. 20~30분.",
+   "src": "https://blog.naver.com/jwloveke87/224336885408",
+   "verified": "secondary"
+  },
+  {
+   "id": "salty_dog_torquay",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-coffee",
+   "title": "솔티 도그 카페 (The Salty Dog Cafe, Torquay)",
+   "sig": "토키 · 2/14 가는 길",
+   "desc": "토키 해변 바로 앞 야외 좌석이 있는 카페로, 한국 후기에서 '최애 장소'로 꼽혔습니다. 2/14 점심(13시 전후) 겸 바다 구경 첫 휴식지로 적합하며 아이 동반에 좋은 곳으로 분류됩니다.",
+   "q": "The Salty Dog Cafe",
+   "badge": "추천",
+   "hours": "매일 06:00 오픈, 마감 약 15:00 (확인 필요)",
+   "closed": [],
+   "price": "확인 필요",
+   "note": "50 The Esplanade, Torquay. 공항에서 약 1시간 15분. 마감이 이르므로 14시 전 도착 권장. 대안: Torquay Fish and Chips(한국 후기 '저렴하고 신선').",
+   "src": "https://blog.naver.com/100proenglishroom/224148881732",
+   "verified": "secondary"
+  },
+  {
+   "id": "bottle_of_milk_lorne",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-ribs",
+   "title": "보틀 오브 밀크 — 버거 (The Bottle of Milk, Lorne)",
+   "sig": "로른 · 2/14 가는 길",
+   "desc": "로른 메인 거리의 버거·카페로 현지 매체(Broadsheet, Good Food Guide)에 소개된 곳입니다. 토키에서 점심을 못 먹었을 때 로른 대안으로 적합하나, 한국 후기는 찾지 못했습니다.",
+   "q": "The Bottle of Milk",
+   "badge": "추천",
+   "hours": "여름엔 아침·점심·저녁 운영(정확한 시간 확인 필요)",
+   "closed": [],
+   "price": "확인 필요",
+   "note": "52 Mountjoy Parade, Lorne — 해변 놀이터 근처. 토키 자매점과 혼동 주의.",
+   "src": "https://www.broadsheet.com.au/melbourne/lorne/restaurants/bottle-milk",
+   "verified": "secondary"
+  },
+  {
+   "id": "twelve_rocks_cafe",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-coffee",
+   "title": "12 록스 비치 바 카페 (12 Rocks Beach Bar Cafe)",
+   "sig": "포트캠벨 · 2/15 운전하는 날",
+   "desc": "포트캠벨 해변이 보이는 카페 겸 바로, 한국 후기에서 오션뷰와 치킨버거·오늘의 생선 요리가 추천됩니다. 아침·점심·저녁 메뉴가 있어 늦은 점심에도 편합니다.",
+   "q": "12 Rocks Beach Bar Cafe",
+   "badge": "추천",
+   "hours": "매일 09:30–20:30 또는 21:30 (자료마다 다름, 주방은 15:30경 마감 후기 있음 — 확인 필요)",
+   "closed": [],
+   "price": "오늘의 생선 A$23 (2018년 후기, 현재 가격 확인 필요)",
+   "note": "19 Lord St. 한 자료(AGFG)는 화요일 휴무로 표기 — 2/15은 월요일이라 영향 없으나 확인 권장. 투어 단체 점심 장소라 붐빌 수 있음.",
+   "src": "https://blog.naver.com/record_the_day/223091120198",
+   "verified": "secondary"
+  },
+  {
+   "id": "grassroots_deli",
+   "kind": "food",
+   "region": "멜버른 · 그레이트오션로드",
+   "icon": "i-coffee",
+   "title": "그래스루츠 델리 카페 (Grassroots Deli Cafe)",
+   "sig": "포트캠벨 · 2/15 운전하는 날",
+   "desc": "가족이 운영하는 소박한 델리 카페로, 한국 후기에서 비프 파이와 크루아상이 '다시 가고 싶은 맛'으로 꼽힙니다. 이른 점심 장소로 적당합니다.",
+   "q": "Grassroots Deli Cafe",
+   "badge": "추천",
+   "hours": "월–토 08:00–15:00, 일 08:00–14:30 (AGFG 기준, 확인 필요)",
+   "closed": [],
+   "price": "확인 필요",
+   "note": "28 Lord St. 15시에 닫으므로 2/15 점심은 14시 전 도착해야 함.",
+   "src": "https://blog.naver.com/godjulia259/223487233899",
+   "verified": "secondary"
+  }
+ ],
+ "day14": [
+  {
+   "tod": "낮",
+   "text": "12:00 멜버른 공항(툴라마린)에서 렌터카 픽업 후 출발(카시트·풀커버 보험 확인, 연료는 토키에서 미리 주유 권장) → 토키까지 약 1시간 15분."
+  },
+  {
+   "tod": "낮",
+   "text": "13:15–14:15 토키 도착, 솔티 도그 카페(또는 Torquay Fish and Chips)에서 점심 + 해변 산책. → 약 10분."
+  },
+  {
+   "tod": "오후",
+   "text": "14:20–14:50 벨스 비치 전망대 짧게 정차 → 그레이트 오션로드 초콜릿 공장(벨브레)에서 아이스크림·화장실(20분, 선택). → 에어리스 인렛까지 약 25~30분."
+  },
+  {
+   "tod": "오후",
+   "text": "15:20–15:50 스플릿 포인트 등대 외부 전망 산책(내부 투어는 생략 권장). → 약 10분."
+  },
+  {
+   "tod": "오후",
+   "text": "16:00–16:10 메모리얼 아치 인증샷(도로 횡단 주의). → 로른까지 약 20분."
+  },
+  {
+   "tod": "오후",
+   "text": "16:30–17:15 로른 해변 놀이터·씨배스에서 아이들 휴식, 테디스 룩아웃(차로 5분) 전망. 시간이 남으면 어스킨 폭포(왕복 30분+), 늦으면 생략. → 케넷리버까지 약 25~30분."
+  },
+  {
+   "tod": "저녁",
+   "text": "17:45–18:25 케넷리버 Grey River Rd 야생 코알라 찾기(Kafe Koala 근처 주차, 카페는 17시경 마감 가능). → 숙소까지 약 25분."
+  },
+  {
+   "tod": "저녁",
+   "text": "18:50 Seafarers Getaway(스킨스크릭) 체크인 → 아폴로베이 시내 5~7분. 피셔맨스 코업 피시앤칩스는 19:00 마감이라 빠듯하면 그레이트 오션로드 브루하우스에서 저녁 → 둘리스 아이스크림 → 해변·포쇼어 놀이터 산책. 체력이 남으면 매리너스 룩아웃 일몰(약 20:20~20:30, 확인 필요). 어두워진 뒤 시골길 운전은 야생동물 때문에 최소화."
+  }
+ ],
+ "day15": [
+  {
+   "tod": "오전",
+   "text": "07:30–09:00 아폴로베이 해변·항구(마더스 비치) 아침 산책 또는 매리너스 룩아웃(어제 못 갔다면). 아폴로베이 베이커리에서 아침 + 점심 대용 파이·소시지롤 포장."
+  },
+  {
+   "tod": "오전",
+   "text": "09:30 체크아웃(10:00 전). [A안] 메이츠 레스트 열대우림 데크길(약 20분 이동, 30분 산책) + 등대길(Lighthouse Rd) 차창 코알라 찾기 왕복 30~40분. [B안] 와일드라이프 원더스 오전 첫 투어(75분, 사전 예약) — B안을 고르면 메이츠 레스트·등대길은 생략."
+  },
+  {
+   "tod": "낮",
+   "text": "11:00 경 출발 → Lavers Hill 경유 깁슨 스텝스까지 약 1시간 10분(아폴로베이 기준 약 1시간 30분). 12:15–12:40 깁슨 스텝스(해변 계단은 현장 안내·파도 확인)."
+  },
+  {
+   "tod": "낮",
+   "text": "12:45–13:45 12사도 방문자센터(사전 예약한 도착 시간, 2027년 4월 12일까지 무료) — 옥상 전망대·전망 데크, 센터 카페에서 점심 가능."
+  },
+  {
+   "tod": "오후",
+   "text": "13:55–14:40 로크 아드 고지(차로 5~7분) 전망대·Geology Walk 일부. → 포트캠벨 약 5분."
+  },
+  {
+   "tod": "오후",
+   "text": "14:45–15:30 포트캠벨 마을 해변·제티에서 간식(12 록스 카페; 그래스루츠 델리는 15:00 마감). 시간이 되면 런던 브리지(서쪽 10분) 15분 정차 후 귀환."
+  },
+  {
+   "tod": "오후",
+   "text": "15:30 내륙 경로(포트캠벨 → Timboon/Colac → Princes Hwy → 질롱 → 멜버른)로 출발, 멜버른 CBD까지 약 230km·3시간~3시간 30분(도심 퇴근길 정체 감안). 콜락·질롱에서 휴게·주유."
+  },
+  {
+   "tod": "저녁",
+   "text": "18:30–19:00 멜버른 CBD 도착, 렌터카 반납(반납 장소·마감 시간과 연료 규정 사전 확인)."
+  }
+ ],
+ "notes": [
+  "12사도: 2026년 10월 16일 새 방문자센터(Keerray Woorroong) 개장과 함께 사전 예약제 시행. 예약은 twelveapostles.org.au → General Admission(날짜·시간·인원) → QR 이메일 지참. 2027년 4월 12일까지 무료, 이후 유료(요금 미발표). 방문자센터 08:00–20:00(마지막 도착 19:00), 주차장 06:00–21:00. 깁슨 스텝스·로크 아드 고지는 예약 불필요.",
+  "12사도 예약 오픈 시점이 자료마다 다름(GORA 업계 안내 '최대 4개월 전' vs 빅토리아관광청 한국 블로그 '30일 전'). 2027년 1월 중순(30일 전) 이전에 사이트에서 직접 확인할 것.",
+  "아폴로베이 피셔맨스 코업은 항구 재개발로 임시 매장(18 Pascoe St, 화–일 11–19시) 운영 중 → 2/14(일)는 19시 마감, 2/15(월)는 휴무. 항구 공사는 2027년 중반 완공 목표라 2월엔 항구 일부가 공사 중일 수 있음.",
+  "아폴로베이 해변 구조대 순찰은 2026–27 시즌 주말·공휴일만(일요일 10:00–16:00). 2/14 저녁·2/15 아침은 순찰 없음 → 아이들 물놀이는 얕은 곳 발 담그기 정도로.",
+  "와일드라이프 원더스 황혼 투어(Dusk Discovery)는 수·금·토만 → 2/14(일) 불가. 주간 투어는 매일, 09:30–15:30 운영. 2/15 오전에 넣으면 메이츠 레스트·등대길 코알라와 택1.",
+  "케이프 오트웨이 등대는 수·목 휴무(2/15 월요일은 운영)이지만 등대 타워가 보존 공사로 폐쇄 중이고 왕복+관람 2시간 이상이라 이번 일정에선 우선순위 낮음.",
+  "오트웨이 플라이(Otway Fly, 09:00–17:00, 마지막 입장 15:30)와 호프타운 폭포는 아폴로베이에서 내륙으로 약 40분 이상 떨어져 있어, 2/15에 12사도·포트캠벨과 함께 하면서 18~19시 멜버른 반납을 맞추기 어려워 목록에서 제외함.",
+  "로크 아드 고지 해변 계단은 낙석으로 폐쇄돼 있었고 2026년 10월 재개방 목표였음, 깁슨 스텝스 해변 접근도 낙석·조수로 폐쇄된 적이 있음 → 현장 안내판 확인.",
+  "운전: 좌측통행, 구불구불한 해안도로라 구글 지도 시간보다 오래 걸린다는 한국 후기 다수. 연료는 토키 등 초입에서 채우기. 해질녘·밤에는 캥거루 등 야생동물(로드킬 다수 목격 후기) 때문에 운전 최소화.",
+  "날씨·안전: 여름이라도 해안 절벽은 바람이 매우 강하고 기온 변화가 큼(바람막이 필수), 햇볕이 강해 화상 후기 있음(선크림·모자), 12사도 주차장 파리 많음. 숲길(메이츠 레스트·어스킨 폭포·케넷리버)에서는 여름철 뱀 주의, 길 밖으로 나가지 않기. 여름 산불 위험 → 출발 전 VicEmergency·VicTraffic 확인.",
+  "야생동물: 코알라·앵무새 등은 만지거나 먹이 주지 않기(케넷리버 새 먹이 주기 금지 후기). 코알라는 못 보는 날도 있음(케넷리버 → 등대길 → 와일드라이프 원더스 순으로 대안).",
+  "확인 못 한 것: 스플릿 포인트 등대 투어 요금·시간, 와일드라이프 원더스 아동·가족 요금과 투어 출발 시각, 아폴로베이 베이커리·둘리스·Kafe Koala·12 Rocks 최신 영업시간, 포트캠벨 해변 순찰 여부, 2/14 일몰 정확한 시각. 좌표는 OpenStreetMap(Nominatim) 기준이며 항구/마더스비치는 항구 지점, 등대길 코알라는 Lighthouse Rd 위 Conservation Ecology Centre 지점으로 대체함."
+ ]
+}

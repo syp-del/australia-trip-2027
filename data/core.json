@@ -27,7 +27,16 @@
   "stkildabeach",
   "brighton",
   "phillipisland",
-  "bbqpirrama"
+  "bbqpirrama",
+  "kennettriver",
+  "twelveapostles",
+  "marriners_lookout",
+  "apollo_bay_beach",
+  "lorne_foreshore",
+  "memorial_arch",
+  "gibson_steps",
+  "loch_ard_gorge",
+  "maits_rest"
  ],
  "food": [
   "bourke",
@@ -48,6 +57,10 @@
   "pietin",
   "tokyolamington",
   "tokyolamingtonmel",
-  "pieinthesky"
+  "pieinthesky",
+  "apollo_bay_bakery",
+  "apollo_bay_fishermens_coop",
+  "gor_chocolaterie",
+  "twelve_rocks_cafe"
  ]
 }

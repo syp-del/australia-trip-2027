@@ -106,6 +106,7 @@ def main():
     shell = shell.replace("<!--SPRITE-->", '<svg style="display:none" aria-hidden="true">\n' + "\n".join(sprite) + "\n</svg>")
     shell = shell.replace("<!--CREDITS-->", "\n".join(items))
     extra = json.loads((ROOT / "data" / "extra.json").read_text())
+    extra += json.loads((ROOT / "data" / "gor.json").read_text())["items"]
     details = json.loads((ROOT / "data" / "details.json").read_text())
     tags = json.loads((ROOT / "data" / "tags.json").read_text())
     core = json.loads((ROOT / "data" / "core.json").read_text())
