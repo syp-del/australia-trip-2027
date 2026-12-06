@@ -614,7 +614,6 @@
   }
 
   var PLACES = [
-    {id:"wombattour", region:"시그니처 데이투어 (운영사 확인 필요)", icon:"i-koala", title:"웜뱃투어 (서던하이랜드 + 타랄가 동물원)", sub:"주의: 만 10세 이하는 웜뱃 안기 불가", desc:"지그재그투어의 한국어 일일 투어로 보우럴 마을과 타랄가 와일드라이프 파크를 돌아요. 2025년 10월부터 웜뱃 안기는 현장 결제(A$15) 별도이고 만 10세 이하 어린이는 할 수 없어요. 7세 아이들은 동물원 관람만 가능해요.", q:"Taralga Wildlife Park", tags:["동물","투어","예약"]},
     {id:"bondi", region:"본다이 · 쿠지 · 클로벨리", icon:"i-wave", title:"본다이비치", sub:"수영 + 해안 워킹", desc:"빨강-노랑 깃발 사이에서만 수영. 노스본다이(North Bondi)에 아동용 조수풀이 있어 파도가 잔잔하고 가장 안전해요. 성수기 인명구조요원 06:00~19:00 상주.", q:"Bondi Beach Sydney", tags:["수영","가족추천"]},
     {id:"icebergs", region:"본다이 · 쿠지 · 클로벨리", icon:"i-wave", title:"본다이 아이스버그스 풀", sub:"성인풀+아동풀", desc:"50m 성인풀 옆에 얕은 아동풀이 따로 있어요. 입장료 성인 $10 / 아동 $7 / 가족 $30 수준(확인 필요).", q:"Bondi Icebergs Pool", tags:["수영"]},
     {id:"coastalwalk", region:"본다이 · 쿠지 · 클로벨리", icon:"i-wave", title:"본다이~쿠지 해안 산책로", sub:"구간만 추천", desc:"세계적으로 유명한 코스탈워크. 전체 왕복은 초등학생 체력엔 부담될 수 있어 구간만 걷는 걸 추천.", q:"Bondi to Coogee Coastal Walk", tags:["걷기"]},
@@ -880,7 +879,7 @@
     } catch(e){ /* 저장소 없이도 이 기기에서는 동작 */ }
   }
 
-  var PHOTOS = {"wombattour": 1, "bondi": 1, "icebergs": 1, "coastalwalk": 1, "coogee": 1, "clovelly": 1, "bbq": 1, "manlybeach": 1, "shellybeach": 1, "thegap": 1, "balmoral": 1, "taronga": 1, "fireworks": 1, "agnsw": 1, "circularquay": 1, "darlingharbour": 1, "barangaroo": 1, "fishmarket": 1, "powerhouse": 1, "northsydneypool": 1, "lunapark": 1, "wendysgarden": 1, "tumbalong": 1, "mrsmacquarie": 1, "paddingtonres": 1, "paddingtonmkt": 1, "centennial": 1, "camperdown": 1, "hosierlane": 1, "degravesst": 1, "acmi": 1, "statelibrary": 1, "eurekaskydeck": 1, "sealifemelb": 1, "melbournemuseum": 1, "melbournezoo": 1, "fitzroygardens": 1, "collingwoodfarm": 1, "scienceworks": 1, "healesville": 1, "puffingbilly": 1, "grotto": 1, "londonbridge": 1, "twelveapostles": 1, "kennettriver": 1};
+  var PHOTOS = {"bondi": 1, "icebergs": 1, "coastalwalk": 1, "coogee": 1, "clovelly": 1, "bbq": 1, "manlybeach": 1, "shellybeach": 1, "thegap": 1, "balmoral": 1, "taronga": 1, "fireworks": 1, "agnsw": 1, "circularquay": 1, "darlingharbour": 1, "barangaroo": 1, "fishmarket": 1, "powerhouse": 1, "northsydneypool": 1, "lunapark": 1, "wendysgarden": 1, "tumbalong": 1, "mrsmacquarie": 1, "paddingtonres": 1, "paddingtonmkt": 1, "centennial": 1, "camperdown": 1, "hosierlane": 1, "degravesst": 1, "acmi": 1, "statelibrary": 1, "eurekaskydeck": 1, "sealifemelb": 1, "melbournemuseum": 1, "melbournezoo": 1, "fitzroygardens": 1, "collingwoodfarm": 1, "scienceworks": 1, "healesville": 1, "puffingbilly": 1, "grotto": 1, "londonbridge": 1, "twelveapostles": 1, "kennettriver": 1};
 
   // 테마별 묶기: 카드의 태그를 앞에서부터 보고 처음 걸리는 테마로 분류 (태그는 중요한 것부터 적혀 있음)
   var GROUP = {place:"theme", food:"theme"};
