@@ -600,6 +600,8 @@
 #p-guide .prep-item.important{border-color:var(--coral); background:var(--coral-soft);}
 #p-guide .prep-item.important b{color:var(--coral-ink);}
 #p-guide .imp-badge{display:inline-block; margin-left:6px; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--coral); color:#fff; vertical-align:middle;}
+#p-guide .plinks{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px;}
+#p-guide .plinks a{font-size:12px; font-weight:700; color:var(--ocean);}
 #p-guide .lv.mine{background:var(--ocean-soft); color:var(--ocean);}
 #p-guide .card-actions{display:flex; align-items:center; gap:6px;}
 #p-guide .del-btn{font:inherit; font-size:11px; font-weight:700; color:var(--ink-faint); background:none; border:1.5px solid var(--line); border-radius:999px; padding:4px 10px; cursor:pointer;}
@@ -3176,7 +3178,8 @@ derivative work: · CC BY-SA 4.0</li>
     {id:"bug", icon:"i-bug", title:"벌레 기피제", desc:"강한 자외선과 함께 모기·진드기도 주의. 기피제나 벌레 퇴치 밴드 챙기기."},
     {id:"tip", icon:"i-coin", title:"팁 문화", desc:"호주는 팁이 의무가 아니에요. 서비스가 좋았다면 소액을 선택적으로."},
     {id:"drive", icon:"i-car", title:"좌측통행", desc:"렌터카를 고려한다면 호주는 좌측통행·우핸들이라는 점 미리 숙지."},
-    {id:"trs", icon:"i-coin", title:"세금 환급(TRS) 영수증 모으기", desc:"한 가게(같은 사업자번호)에서 A$300 이상 산 것만 대상이고, 출국 전 60일 안에 산 것이면 언제 사든 상관없어요. 돌려받는 건 약 9.1%예요. 영문 Tax Invoice를 꼭 받아두고, 물건·여권·탑승권과 함께 시드니 공항 TRS 창구에서 출발 30분 전까지(10:20 귀국편이면 09:50까지) 신청해요. 미리 TRS 앱에 입력해두면 줄이 짧아요."},
+    {id:"trs", icon:"i-coin", title:"세금 환급(TRS) 영수증 모으기", desc:"한 가게(같은 사업자번호)에서 A$300 이상 산 것만 대상이고, 출국 전 60일 안에 산 것이면 언제 사든 상관없어요. 돌려받는 건 약 9.1%예요. 영문 Tax Invoice를 꼭 받아두고, 물건·여권·탑승권과 함께 시드니 공항 TRS 창구에서 출발 30분 전까지(10:20 귀국편이면 09:50까지) 신청해요. 신청 창구는 시드니 공항 제1터미널(국제선) 출국심사·보안검색을 지난 뒤에 있어요. 미리 TRS 앱에 입력해두면 앱 전용 줄을 쓸 수 있어 빨라요(QR 코드를 창구에서 보여줌).",
+     links:[["TRS 앱 (아이폰)","https://apps.apple.com/app/id910855751"],["TRS 앱·웹 공식 안내 (안드로이드 포함)","https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme"],["시드니 공항 TRS 안내","https://sydneyairport.com.au/info-sheet/tourist-refund-scheme-article"]]},
     {id:"customs", icon:"i-seaweed", title:"식품 세관신고", desc:"라면·김·즉석밥 등을 챙긴다면 입국신고서에 반드시 체크. 아래 표 참고."}
   ];
 
@@ -3450,7 +3453,8 @@ derivative work: · CC BY-SA 4.0</li>
       return '<label class="prep-item'+(checked?" checked":"")+(p.important?" important":"")+'" data-id="'+p.id+'">'
         + '<input type="checkbox" '+(checked?"checked":"")+' onchange="togglePrep(\''+p.id+'\',this.checked)">'
         + '<span class="pic">'+svgUse(p.icon)+'</span>'
-        + '<span class="ptext"><b>'+esc(p.title)+(p.important?'<i class="imp-badge">중요</i>':'')+'</b><span>'+esc(p.desc)+'</span></span>'
+        + '<span class="ptext"><b>'+esc(p.title)+(p.important?'<i class="imp-badge">중요</i>':'')+'</b><span>'+esc(p.desc)+'</span>'
+        + (p.links ? '<span class="plinks">'+p.links.map(function(l){ return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+esc(l[0])+' ↗</a>'; }).join("")+'</span>' : '')+'</span>'
         + '</label>';
     }).join("");
   }
