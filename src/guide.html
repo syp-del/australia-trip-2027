@@ -208,6 +208,16 @@
   details.buy-card dt{color:var(--ink-faint); font-weight:700;}
   details.buy-card dd{margin:0; color:var(--ink-soft); overflow-wrap:anywhere;}
   details.buy-card dd a{color:var(--ocean);}
+  details.buy-card.my.star{border-color:var(--gold);}
+  .my-row{display:flex; gap:12px; align-items:flex-start;}
+  .my-row .sph{flex:none; width:64px; height:64px; border-radius:10px; object-fit:cover;}
+  .my-row .sic{flex:none; width:32px; height:32px; border-radius:8px; background:var(--coral-soft); color:var(--coral-ink); display:flex; align-items:center; justify-content:center;}
+  .my-row .sic svg{width:17px; height:17px;}
+  .my-tx{display:flex; flex-direction:column; gap:3px; min-width:0;}
+  .my-tx b{font-size:13.5px;}
+  .my-tx span{font-size:12px; color:var(--ink-soft); line-height:1.5;}
+  .my-tx .my-where{font-size:11px; font-weight:700; color:var(--ocean);}
+  .star{font-style:normal; color:var(--gold); margin-right:4px;}
   .lv.mine{background:var(--ocean-soft); color:var(--ocean);}
   .card-actions{display:flex; align-items:center; gap:6px;}
   .del-btn{font:inherit; font-size:11px; font-weight:700; color:var(--ink-faint); background:none; border:1.5px solid var(--line); border-radius:999px; padding:4px 10px; cursor:pointer;}
@@ -456,6 +466,12 @@
   <div class="tabpanel" id="tab-mart">
     <section style="margin-top:28px;">
       <div class="section-head">
+        <span class="eyebrow2">★ 우리 가족이 고른 것</span>
+        <h2>우리 구매 리스트</h2>
+        <p>별표는 꼭 사올 것. 누르면 어디서 사는지와 메모가 나와요. 루트 빌더 날짜 카드의 "+ 이 날 장소 · 살 것 추가"에서도 찾을 수 있어요.</p>
+      </div>
+      <div class="shop-grid" id="mart-my"></div>
+      <div class="section-head" style="margin-top:26px;">
         <span class="eyebrow2">현지 쇼핑</span>
         <h2>울월스 · 콜스에서 꼭 사올 것</h2>
       </div>
@@ -718,6 +734,27 @@
     {id:"proudmary", region:"멜버른 · 피츠로이 · 콜링우드", icon:"i-coffee", title:"Proud Mary", sig:"브런치 · 커피", desc:"Oxford St, Collingwood. 웨이팅 필수 수준으로 인기.", q:"Proud Mary Collingwood"}
   ];
 
+  // 우리 가족 구매 리스트 (star: 꼭 사기). photo: 다른 카드의 사진을 같이 씀
+  var MART_MY = [
+    {id:"my_colgate", star:true, icon:"i-pill", item:"콜게이트 맥스 프레쉬 레인보우 (하트 알갱이 치약)", desc:"미니 브레스 하트가 들어간 무지개색 치약, 100g",
+     where:"케미스트 웨어하우스 · 울월스 · 케이마트", note:"콜스 판매는 확인하지 못했어요. 케미스트 웨어하우스가 반값 세일(정가 $7.99 → $3.99, 2025년 1월 기준)을 자주 해서 여기서 사는 게 가장 싸요. 울월스에도 있어요(상품명 'Colgate Max Fresh Toothpaste With Mini Breath Hearts Rainbow 100g'). 액체류라 기내 반입이 안 되니 부치는 짐에 넣으세요."},
+    {id:"my_obfinest", star:true, icon:"i-honey", item:"OB 파이니스트 무화과 & 아몬드 크래커 (OB Finest Fig & Almond)", desc:"얇게 구운 무화과·아몬드 크래커, 150g. 치즈와 잘 어울려요",
+     where:"울월스 · 콜스 · IGA", note:"과자보다는 크래커 코너에 있어요. 울월스·콜스 모두 약 $5(시세 추적 사이트 기준, 바뀔 수 있음). 같은 브랜드에 무화과&피칸, 무화과&크랜베리, 글루텐프리 무화과&피스타치오도 있어요."},
+    {id:"my_pods", photo:"", icon:"i-honey", item:"팟츠 스니커즈 맛 (Pods Snickers)", desc:"초콜릿 잼을 채운 타르트 모양 비스킷",
+     where:"울월스 · 콜스", note:"맛별로 진열돼 있어요. 녹기 쉬우니 숙소에 두고 시원하게 보관하세요."},
+    {id:"my_shapes", icon:"i-honey", item:"아노츠 셰이프스 (Arnott's Shapes)", desc:"양념 크래커. 피자·바비큐·치킨 크림프 맛이 인기",
+     where:"울월스 · 콜스", note:"한국에 없는 맛이 많아요. 부피가 커서 몇 가지만 골라 담는 게 좋아요."},
+    {id:"my_dairymilk", photo:"m_cadbury", icon:"i-honey", item:"캐드버리 데어리밀크 (Cadbury Dairy Milk)", desc:"호주 마트 대표 초콜릿. 큰 판 초콜릿이 저렴해요",
+     where:"울월스 · 콜스 (반값 세일 잦음)", note:"여름이라 녹기 쉬워요. 귀국 직전에 사서 부치는 짐 안쪽에 넣으세요."},
+    {id:"my_bhuja", icon:"i-honey", item:"부자 믹스 과자 (Bhuja)", desc:"인도식 매콤 바삭 믹스 스낵(견과·콩·면 튀김)",
+     where:"울월스 · 콜스 스낵 코너", note:"맛이 여러 가지라 처음엔 오리지널을 추천해요. 매운 편이라 아이들은 순한 맛으로."},
+    {id:"my_yoghurt", icon:"i-honey", item:"더 요거트 숍 허니 · 깁스랜드 요거트 (The Yoghurt Shop · Gippsland Dairy)", desc:"숙소 아침용 꾸덕한 요거트",
+     where:"콜스 · 울월스 유제품 코너", note:"'허니 슬라이스' 맛은 찾지 못했어요. 가장 가까운 건 콜스의 '허니 스파이스' 그래놀라 요거트(170g, 약 $5)예요. 냉장 제품이라 한국에 가져올 수 없고, 현지에서 먹을 용도예요."},
+    {id:"my_bread", icon:"i-croissant", item:"샌드위치 빵 (소노마 · 베이커스 딜라이트)", desc:"숙소 아침·피크닉 샌드위치용 빵",
+     where:"소노마: 시드니 매장 · 일부 울월스 / 베이커스 딜라이트: 시드니·멜버른 곳곳", note:"사워도우를 좋아하면 소노마, 아이들 샌드위치용 부드러운 식빵은 베이커스 딜라이트가 편해요. 베이커스 딜라이트는 전국 체인이라 멜버른에서도 찾기 쉬워요. 소노마의 울월스 입점 매장은 지점마다 달라 확인이 필요해요. 가이드 맛집의 Bourke Street Bakery도 빵을 통으로 팔아요."},
+    {id:"my_aldiberry", icon:"i-honey", item:"알디 초콜릿 코팅 베리 (ALDI Orchard & Vine)", desc:"초콜릿을 입힌 냉동 베리",
+     where:"알디(ALDI) 냉동 코너", note:"호주 알디 사이트에서 이 상품을 찾지 못했어요. 시즌 한정일 수 있어 매장에서 확인해야 해요. 냉동 제품이라 현지에서 먹을 용도예요."}
+  ];
   var MART_SNACK = [
     {icon:"i-honey", id:"m_timtam", item:"팀탐(Tim Tam)", desc:"$4~6/박스. 민트초코·솔티드카라멜 등 한국에 없는 맛 다수"},
     {icon:"i-honey", id:"m_pods", item:"팟츠(Pods)", desc:"약 $5. 타르트형 비스킷+초콜릿잼"},
@@ -1209,6 +1246,15 @@
     });
     document.getElementById("buy-asof").textContent = "조사 기준 "+(data.asof||"")+" · 가격은 블로그·매장 자료 기준이라 환율과 세일에 따라 달라요. 임직원 할인율은 공개 자료가 없어 사내 기준으로 확인하세요.";
   }
+  function renderMy(){
+    document.getElementById("mart-my").innerHTML = MART_MY.map(function(m){
+      var ph = m.photo || (PHOTOS[m.id] ? m.id : "");
+      var pic = ph ? '<img class="sph" src="img/'+ph+'.jpg" alt="'+esc(m.item)+'" loading="lazy">' : '<span class="sic">'+svgUse(m.icon)+'</span>';
+      return '<details class="buy-card my'+(m.star?' star':'')+'"><summary><span class="my-row">'+pic+'<span class="my-tx">'
+        + '<b>'+(m.star?'<i class="star">★</i>':'')+esc(m.item)+'</b><span>'+esc(m.desc)+'</span><span class="my-where">'+esc(m.where)+'</span></span></span></summary>'
+        + '<dl><dt>메모</dt><dd>'+esc(m.note)+'</dd><dt>사진</dt><dd><a href="'+imgLink(m.item.replace(/\(.*?\)/g,"").replace(/[^\w\s가-힣&]/g," ")+" "+(m.item.match(/\(([^)]*)\)/)||["",""])[1])+'" target="_blank" rel="noopener">구글에서 사진 보기 ↗</a></dd></dl></details>';
+    }).join("");
+  }
   function renderShop(arr, elId){
     document.getElementById(elId).innerHTML = arr.map(function(m){
       var pic = m.id && PHOTOS[m.id] ? '<img class="sph" src="img/'+m.id+'.jpg" alt="'+esc(m.item)+'" loading="lazy">' : '<span class="sic">'+svgUse(m.icon)+'</span>';
@@ -1246,9 +1292,9 @@
   // 마트&쇼핑 상품(팀탐·포포크림 등) — 장소가 아니라서 좌표가 없음. 루트 빌더에서 '살 것'으로 사용.
   function productItems(){
     var out = [];
-    [["간식",MART_SNACK],["차·영양제",MART_HEALTH],["뷰티",MART_BEAUTY],["아이용품",MART_KIDS]].forEach(function(g){
+    [["★ 우리 리스트",MART_MY],["간식",MART_SNACK],["차·영양제",MART_HEALTH],["뷰티",MART_BEAUTY],["아이용품",MART_KIDS]].forEach(function(g){
       g[1].forEach(function(m){
-        out.push({id:m.id, kind:"mart", title:m.item, cat:g[0], icon:m.icon, desc:m.desc, sig:m.sig || "", tags:(GTAGS[m.id] || []).slice()});
+        out.push({id:m.id, kind:"mart", title:(m.star?"★ ":"")+m.item, cat:g[0], icon:m.icon, desc:m.desc, sig:m.sig || "", tags:(GTAGS[m.id] || (m.where?[m.where.split(" ")[0]]:[])).slice()});
       });
     });
     return out;
@@ -1298,6 +1344,7 @@
   renderPrep();
   renderPlaces();
   renderFood();
+  renderMy();
   renderShop(MART_SNACK, "mart-snack");
   renderShop(MART_HEALTH, "mart-health");
   renderShop(MART_BEAUTY, "mart-beauty");
