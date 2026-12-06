@@ -760,7 +760,7 @@
         {date:"2/17", dow:"수", city:"MEL"}
       ],
       fixed:{low:185+79+18+70+27+97+36, high:185+101+25+80+41+146+54},
-      fixedNote:"시드니숙소(176, AUD1,867.50 확정)+멜버른숙소+시드니 마지막밤+국내선(67~76)+현지교통+식비+기타"
+      fixedNote:"시드니숙소(176, AUD1,867.50 확정)+아폴로베이 1박(44, 확정)+멜버른숙소+시드니 마지막밤+국내선(67~76)+현지교통+식비+기타"
     },
     SYD_ONLY: {
       label:"시드니 9박, 멜버른 없이 근교만",
@@ -789,12 +789,13 @@
         {tod:"오후", text:"체크인, 근처 마트(울월스)에서 장보기 — 이번 여행 첫 집밥 재료"},
         {tod:"저녁", text:"달링하버에서 첫 노을 감상 후 숙소에서 가볍게 저녁"}
       ]},
-    toMel:{date:"2/14", dow:"일", type:"travel", city:"MEL", label:"시드니→멜버른", icon:"i-plane",
-      note:"국내선 약 1시간 25분 · 멜버른 숙소 체크인(미예약)",
+    toMel:{date:"2/14", dow:"일", type:"travel", city:"MEL", label:"시드니→멜버른→아폴로베이", icon:"i-plane",
+      note:"국내선 → 렌터카로 그레이트오션로드 · 씨페어러스 겟어웨이(아폴로베이) 1박 예약 완료",
       timeline:[
-        {tod:"오전", text:"체크아웃, 마지막 짐 정리"},
-        {tod:"오후", text:"국내선 이동(약 1시간 25분), 멜버른 취사 가능 숙소 체크인"},
-        {tod:"저녁", text:"레인웨이(골목길) 카페에서 가볍게 첫 저녁"}
+        {tod:"오전", text:"메리턴 체크아웃, 시드니 공항으로 이동해 국내선 탑승(약 1시간 25분)"},
+        {tod:"낮", text:"멜버른 공항 도착, 렌터카 픽업 — 국제운전면허증·한국 면허증·여권 챙기기"},
+        {tod:"오후", text:"그레이트오션로드를 따라 아폴로베이로(멜버른 공항에서 약 3시간, 확인 필요) — 해안 전망 포인트에서 쉬어 가기. 체크인 15:00부터"},
+        {tod:"저녁", text:"씨페어러스 겟어웨이 — 해변과 바로 이어진 숙소에서 노을, 숙소 주방에서 저녁"}
       ]},
     toSyd:{date:"2/18", dow:"목", type:"travel", city:"SYD", label:"멜버른→시드니", icon:"i-plane",
       note:"국내선 · 시드니 공항 인근 1박(미예약)",
@@ -846,7 +847,8 @@
   var ACCOM = {
     WITH_MEL: function(date){
       if (["2/10","2/11","2/12","2/13"].indexOf(date)!==-1) return {name:"메리턴 스위트 월드타워", status:"booked"};
-      if (["2/14","2/15","2/16","2/17"].indexOf(date)!==-1) return {name:"멜버른 숙소", status:"unbooked"};
+      if (date==="2/14") return {name:"씨페어러스 겟어웨이(아폴로베이)", status:"booked"};
+      if (["2/15","2/16","2/17"].indexOf(date)!==-1) return {name:"멜버른 숙소", status:"unbooked"};
       if (date==="2/18") return {name:"시드니 공항 인근 숙소", status:"unbooked"};
       return null;
     },
@@ -1520,6 +1522,7 @@
   var HOTEL = {ll:[-33.8773, 151.2069], name:"메리턴 스위트 월드타워", note:"95 Liverpool St, Sydney · 2/10~2/14 4박 예약 완료"};
   var SYD_AIRPORT = [-33.9399, 151.1753];   // 2/18 공항 인근 1박 · 2/19 출국
   var MEL_BASE = [-37.8136, 144.9631];      // 멜버른 숙소 미예약 — 도심(CBD)을 기준점으로
+  var APOLLO_BAY = [-38.7300, 143.6978];    // 2/14 씨페어러스 겟어웨이(6080 Great Ocean Rd, Apollo Bay) 1박 예약 완료
   var VIEWS = {
     syd:  [[-33.935, 151.135], [-33.785, 151.305]],
     near: [[-35.20, 150.15], [-32.60, 152.30]],
@@ -1701,6 +1704,7 @@
       if (d.type==="arrival"){ p.pts.push({key:"hotel", ll:HOTEL.ll, city:"SYD", date:d.date, text:lab+" 도착"}); return; }
       if (d.type==="travel"){
         var mel = d.city==="MEL";
+        if (mel && d.date==="2/14"){ p.pts.push({key:"apollobay", ll:APOLLO_BAY, city:"MEL", date:d.date, text:lab+" ✈ 멜버른 → 아폴로베이 1박"}); return; }
         p.pts.push({key: mel?"melbase":"airport", ll: mel?MEL_BASE:SYD_AIRPORT, city:d.city, date:d.date, text:lab+" ✈ "+(mel?"멜버른":"시드니")});
         return;
       }

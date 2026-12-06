@@ -1162,5 +1162,83 @@
   "license": "CC BY-SA 4.0",
   "artist": "MDRX",
   "page": "https://commons.wikimedia.org/wiki/File:Pitt_Street_Mall_Sydney1.jpg"
+ },
+ "my_bhuja": {
+  "title": "Bhuja Snacks (9316401200460)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9316401200460"
+ },
+ "my_favourites": {
+  "title": "Cadbury Favourites (9300617075332)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9300617075332"
+ },
+ "my_grainwaves": {
+  "title": "Sunbites Grain Waves Sour Cream & Chives (9310015232619)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9310015232619"
+ },
+ "m_pawpaw": {
+  "title": "Lucas' Papaw Ointment (93304917)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/93304917"
+ },
+ "m_pods": {
+  "title": "Snickers Pods Pouch Pack 160G imp (9300682047944)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9300682047944"
+ },
+ "my_shapes": {
+  "title": "Arnott's Shapes Originals Tasty Cheese (9311594541062)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9311594541062"
+ },
+ "nt_bubbletea": {
+  "title": "Avalanche mango bubble tea (9421906776188)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9421906776188"
+ },
+ "my_connoisseur": {
+  "title": "Cookies and cream connoisseur (9347042000997)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9347042000997"
+ },
+ "nt_nobbys": {
+  "title": "Nobby’s salted peanuts (9310015334818)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9310015334818"
+ },
+ "nt_papispread": {
+  "title": "Pistachio Papi The Sexy Italian Pistachio Spread Crunchy (9344209037643)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9344209037643"
+ },
+ "nt_toobs": {
+  "title": "Tasty Toobs (9310015255816)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9310015255816"
+ },
+ "m_sunscreen": {
+  "title": "Cancer Council Ultra Sunscreen SPF50+ (9321299104530)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9321299104530"
+ },
+ "m_sukin": {
+  "title": "Sukin Voluming Conditioner (9327693006913)",
+  "license": "CC BY-SA 3.0",
+  "artist": "Open Food Facts contributors",
+  "page": "https://world.openfoodfacts.org/product/9327693006913"
  }
 }

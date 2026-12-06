@@ -218,6 +218,14 @@
   .my-tx span{font-size:12px; color:var(--ink-soft); line-height:1.5;}
   .my-tx .my-where{font-size:11px; font-weight:700; color:var(--ocean);}
   .star{font-style:normal; color:var(--gold); margin-right:4px;}
+  .mcard{position:relative;}
+  .mcard .buy-card{padding-right:44px; height:100%;}
+  .mcard.star .buy-card{border-color:var(--gold); background:var(--gold-soft);}
+  .star-btn{position:absolute; right:8px; top:8px; z-index:1; width:32px; height:32px; border-radius:50%; border:1.5px solid var(--line); background:var(--surface); color:var(--ink-faint); font-size:17px; line-height:1; cursor:pointer;}
+  .star-btn.on{color:var(--gold); border-color:var(--gold);}
+  .prep-item.important{border-color:var(--coral); background:var(--coral-soft);}
+  .prep-item.important b{color:var(--coral-ink);}
+  .imp-badge{display:inline-block; margin-left:6px; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--coral); color:#fff; vertical-align:middle;}
   .lv.mine{background:var(--ocean-soft); color:var(--ocean);}
   .card-actions{display:flex; align-items:center; gap:6px;}
   .del-btn{font:inherit; font-size:11px; font-weight:700; color:var(--ink-faint); background:none; border:1.5px solid var(--line); border-radius:999px; padding:4px 10px; cursor:pointer;}
@@ -466,23 +474,12 @@
   <div class="tabpanel" id="tab-mart">
     <section style="margin-top:28px;">
       <div class="section-head">
-        <span class="eyebrow2">★ 우리 가족이 고른 것</span>
-        <h2>우리 구매 리스트</h2>
-        <p>별표는 꼭 사올 것. 누르면 어디서 사는지와 메모가 나와요. 루트 빌더 날짜 카드의 "+ 이 날 장소 · 살 것 추가"에서도 찾을 수 있어요.</p>
+        <span class="eyebrow2">울월스 · 콜스 · 케미스트 웨어하우스</span>
+        <h2>마트에서 살 것</h2>
+        <p>☆를 누르면 꼭 살 것으로 별표가 쳐지고 가족 기기끼리 맞춰져요. 카드를 누르면 어디서 사는지와 메모가 나와요. 일부는 <a href="https://wide-maize-3c9.notion.site/42430cd4345381b7a6f6ce59a62727ff" target="_blank" rel="noopener">노션 '호주 마트 추천템 모음집'</a>에서 가져왔어요.</p>
       </div>
-      <div class="shop-grid" id="mart-my"></div>
-      <div class="section-head" style="margin-top:26px;">
-        <span class="eyebrow2">현지 쇼핑</span>
-        <h2>울월스 · 콜스에서 꼭 사올 것</h2>
-      </div>
-      <div class="subhead">과자 · 초콜릿</div>
-      <div class="shop-grid" id="mart-snack"></div>
-      <div class="subhead">차 · 건강기능식품</div>
-      <div class="shop-grid" id="mart-health"></div>
-      <div class="subhead">뷰티 · 바디케어</div>
-      <div class="shop-grid" id="mart-beauty"></div>
-      <div class="subhead">아이(7세) 동반이면 추가로</div>
-      <div class="shop-grid" id="mart-kids"></div>
+      <div class="filter-row" id="mart-filter"></div>
+      <div id="mart-list"></div>
       <div class="note-box"><b>UGG 부츠 주의:</b> 정품가는 약 AU$120~200. $50~70 이하는 가품 의심. 마트에선 안 팔고 UGG Australia·EMU Australia 정식매장에서 구매하세요.<br><b>마누카 허니:</b> UMF(또는 MGO) 등급 표기를 확인하세요. UMF 20+ 이상은 전체 생산량의 1% 미만이라 고가예요.</div>
     </section>
 
@@ -539,6 +536,7 @@
   };
 
   var PREP = [
+    {id:"idp", important:true, icon:"i-car", title:"국제운전면허증 갱신 (렌터카)", desc:"국제운전면허증은 발급일로부터 1년만 유효해요. 만료됐거나 2027년 2월 전에 끝나면 운전면허시험장·경찰서·인천공항 등에서 미리 새로 받으세요. 렌터카를 빌릴 때는 국제운전면허증, 한국 운전면허증 원본, 여권을 함께 보여줘야 해요."},
     {id:"eta", icon:"i-passport", title:"ETA 관광비자 신청", desc:"전용 앱으로 약 AUD20(약 1.8만원), 발급 후 1년간 유효·1회 최대 90일 체류. 여권 정보 오탈자는 탑승 거부 사유가 되니 출국 1주일 전 여유있게 신청."},
     {id:"passport", icon:"i-passport", title:"여권 유효기간 확인", desc:"호주 도착 시점 기준 잔여 유효기간 6개월 이상 필요."},
     {id:"insurance", icon:"i-shield", title:"여행자보험 가입", desc:"호주는 한국과 의료협정이 없어 의료비 부담이 커요. 의료·상해·휴대품·항공지연 보장 확인."},
@@ -734,76 +732,69 @@
     {id:"proudmary", region:"멜버른 · 피츠로이 · 콜링우드", icon:"i-coffee", title:"Proud Mary", sig:"브런치 · 커피", desc:"Oxford St, Collingwood. 웨이팅 필수 수준으로 인기.", q:"Proud Mary Collingwood"}
   ];
 
-  // 우리 가족 구매 리스트 (star: 꼭 사기). photo: 다른 카드의 사진을 같이 씀
-  var MART_MY = [
-    {id:"my_colgate", star:true, icon:"i-pill", item:"콜게이트 맥스 프레쉬 레인보우 (하트 알갱이 치약)", desc:"미니 브레스 하트가 들어간 무지개색 치약, 100g",
-     where:"케미스트 웨어하우스 · 울월스 · 케이마트", note:"콜스 판매는 확인하지 못했어요. 케미스트 웨어하우스가 반값 세일(정가 $7.99 → $3.99, 2025년 1월 기준)을 자주 해서 여기서 사는 게 가장 싸요. 울월스에도 있어요(상품명 'Colgate Max Fresh Toothpaste With Mini Breath Hearts Rainbow 100g'). 액체류라 기내 반입이 안 되니 부치는 짐에 넣으세요."},
-    {id:"my_obfinest", star:true, icon:"i-honey", item:"OB 파이니스트 무화과 & 아몬드 크래커 (OB Finest Fig & Almond)", desc:"얇게 구운 무화과·아몬드 크래커, 150g. 치즈와 잘 어울려요",
-     where:"울월스 · 콜스 · IGA", note:"과자보다는 크래커 코너에 있어요. 울월스·콜스 모두 약 $5(시세 추적 사이트 기준, 바뀔 수 있음). 같은 브랜드에 무화과&피칸, 무화과&크랜베리, 글루텐프리 무화과&피스타치오도 있어요."},
-    {id:"my_pods", photo:"", icon:"i-honey", item:"팟츠 스니커즈 맛 (Pods Snickers)", desc:"초콜릿 잼을 채운 타르트 모양 비스킷",
-     where:"울월스 · 콜스", note:"맛별로 진열돼 있어요. 녹기 쉬우니 숙소에 두고 시원하게 보관하세요."},
-    {id:"my_shapes", icon:"i-honey", item:"아노츠 셰이프스 (Arnott's Shapes)", desc:"양념 크래커. 피자·바비큐·치킨 크림프 맛이 인기",
-     where:"울월스 · 콜스", note:"한국에 없는 맛이 많아요. 부피가 커서 몇 가지만 골라 담는 게 좋아요."},
-    {id:"my_dairymilk", photo:"m_cadbury", icon:"i-honey", item:"캐드버리 데어리밀크 (Cadbury Dairy Milk)", desc:"호주 마트 대표 초콜릿. 큰 판 초콜릿이 저렴해요",
-     where:"울월스 · 콜스 (반값 세일 잦음)", note:"여름이라 녹기 쉬워요. 귀국 직전에 사서 부치는 짐 안쪽에 넣으세요."},
-    {id:"my_bhuja", icon:"i-honey", item:"부자 믹스 과자 (Bhuja)", desc:"인도식 매콤 바삭 믹스 스낵(견과·콩·면 튀김)",
-     where:"울월스 · 콜스 스낵 코너", note:"맛이 여러 가지라 처음엔 오리지널을 추천해요. 매운 편이라 아이들은 순한 맛으로."},
-    {id:"my_yoghurt", icon:"i-honey", item:"더 요거트 숍 허니 · 깁스랜드 요거트 (The Yoghurt Shop · Gippsland Dairy)", desc:"숙소 아침용 꾸덕한 요거트",
-     where:"콜스 · 울월스 유제품 코너", note:"'허니 슬라이스' 맛은 찾지 못했어요. 가장 가까운 건 콜스의 '허니 스파이스' 그래놀라 요거트(170g, 약 $5)예요. 냉장 제품이라 한국에 가져올 수 없고, 현지에서 먹을 용도예요."},
-    {id:"my_bread", icon:"i-croissant", item:"샌드위치 빵 (소노마 · 베이커스 딜라이트)", desc:"숙소 아침·피크닉 샌드위치용 빵",
-     where:"소노마: 시드니 매장 · 일부 울월스 / 베이커스 딜라이트: 시드니·멜버른 곳곳", note:"사워도우를 좋아하면 소노마, 아이들 샌드위치용 부드러운 식빵은 베이커스 딜라이트가 편해요. 베이커스 딜라이트는 전국 체인이라 멜버른에서도 찾기 쉬워요. 소노마의 울월스 입점 매장은 지점마다 달라 확인이 필요해요. 가이드 맛집의 Bourke Street Bakery도 빵을 통으로 팔아요."},
-    {id:"my_byronbay", star:true, icon:"i-honey", item:"바이런 베이 쿠키 (Byron Bay Cookies) · 선물용", desc:"호주 대표 쿠키 브랜드. 고급스러운 포장이라 선물용으로 좋아요. 화이트초코 마카다미아·마카다미아 쇼트브레드가 인기",
-     where:"울월스(낱개·100g 바이트) · 데이비드 존스(선물 봉투·틴)", note:"선물용 포장은 데이비드 존스 백화점이 좋아요. 기프트 백 $11.95(150g), 한정판 틴 $24.95(200g) 등이 있어요. 마트 제품은 100g 바이트가 약 $4로 나눠 주기 좋아요. 공항 판매 여부는 확인하지 못했어요."},
-    {id:"my_bisko", icon:"i-honey", item:"비스코 피스타치오 크림 모먼츠 (Bisko Creme Moments) · 두쫀쿠 스타일", desc:"피스타치오 크림을 채운 쇼트브레드, 140g",
-     where:"울월스", note:"울월스 상품명은 'Bisko Bakehouse Creme Moments Shortbread With Pistachio Cream Filling 140g'이고 약 $3.90~4.35예요. 콜스 판매는 확인하지 못했어요. 스페큘러스 크림 맛도 있어요."},
-    {id:"my_redrock", icon:"i-honey", item:"레드락 델리 스위트칠리 & 사워크림 감자칩 (Red Rock Deli)", desc:"호주에서 인기 있는 두툼한 감자칩",
-     where:"울월스 · 콜스 · 편의점", note:"부피가 커서 현지 간식으로 먹고, 선물용은 작은 봉지로 고르세요."},
-    {id:"my_jalna", icon:"i-honey", item:"잘나 그릭 스타일 플레인 요거트 (Jalna Greek Style Natural)", desc:"꾸덕한 무가당 요거트. 숙소 아침용으로 추천받은 제품",
-     where:"울월스 · 콜스 유제품 코너", note:"냉장 제품이라 한국에 가져올 수 없어요. 1kg 통은 4인 가족 아침 여러 번 먹기 좋아요. 꿀이나 과일을 곁들이면 아이들도 잘 먹어요."},
-    {id:"my_connoisseur", icon:"i-honey", item:"코노서 피스타치오 젤라또 (Connoisseur Pistachio Gelato)", desc:"마트 아이스크림 중 인기 있는 피스타치오 젤라또. 1L 통과 초코 코팅 스틱 4개입이 있어요",
-     where:"울월스 · 콜스 냉동 코너", note:"1L 통은 정가 약 $12부터, 스틱 4개입은 반값 세일 때 $6(평소 약 $10)이에요. 우유·피스타치오·대두가 들어 있고 글루텐프리가 아니에요. 냉동 제품이라 숙소 냉동실에 두고 먹을 용도예요."},
-    {id:"my_vegedeli", icon:"i-honey", item:"베지 델리 크리스프 오리지널 (Vege Chips Deli Crisps Original)", desc:"주황·보라 고구마와 타로로 만든 채소칩, 100g. 은은하게 달고 짭짤한 맛",
-     where:"울월스 과자 코너", note:"울월스 상품명은 'Vege Chips Deli Crisps Original'(일부 페이지는 'Original Sweet Potato')이에요. 콜스 판매는 확인하지 못했어요. 주요 알레르기 10가지가 없다고 표시돼 있어 아이들 간식으로도 무난해요. 자주색 고구마·노란 고구마·강황&치즈 맛도 있어요."},
-    {id:"my_cobs", icon:"i-honey", item:"콥스 드리즐드 팝콘 밀크초콜릿 (Cobs Drizzl'd Milk Chocolate)", desc:"살짝 짭짤하고 달콤한 팝콘에 밀크초콜릿을 뿌린 것, 110g(약 팝콘 70% · 초콜릿 30%)",
-     where:"울월스 과자 코너", note:"정가 약 $4. 도시락 크기 5봉 묶음도 있어 나눠 먹기 좋아요. 우유·대두가 들어 있어요. 콜스 판매는 확인하지 못했어요. 씨솔트 캐러멜·딸기크림·더블초코 맛도 있어요. 초콜릿이라 여름엔 녹기 쉬워요."},
-    {id:"my_grainwaves", icon:"i-honey", item:"그레인 웨이브 (Smith's Grain Waves)", desc:"통곡물로 만든 물결 모양 칩. 사워크림 & 차이브 맛이 대표",
-     where:"울월스 · 콜스 과자 코너", note:"일반 감자칩보다 덜 기름져 아이들 간식으로도 좋아요. 부피가 커서 현지 간식용으로, 작은 봉지 묶음도 있어요."},
-    {id:"my_favourites", photo:"m_cadbury", icon:"i-honey", item:"캐드버리 페이버릿 (Cadbury Favourites) · 선물용", desc:"캐드버리 미니 초콜릿바(크런치·플레이크·캐러멜로 등) 모둠 상자",
-     where:"울월스 · 콜스 · 빅W · 케이마트", note:"상자 포장이라 회사·지인 선물로 나누기 좋아요. 마트 반값 세일 때 사면 저렴해요(가격은 매장에서 확인). 초콜릿이라 여름엔 녹기 쉬우니 귀국 직전에 사서 부치는 짐 안쪽에 넣으세요."},
-    {id:"my_pawpaw", photo:"", icon:"i-honey", item:"루카스 포포 크림 (Lucas' Papaw Ointment)", desc:"파파야 추출물 멀티 연고. 입술·건조한 피부·벌레 물린 곳에 두루 쓰는 호주 국민 크림",
-     where:"케미스트 웨어하우스 · 울월스 · 콜스", note:"빨간 용기가 정품이에요. 케미스트 웨어하우스가 가장 싼 편이고, 튜브형과 통형이 있어요. 연고라 기내 반입 시 100mL 이하만 가능하고 큰 것은 부치는 짐에 넣으세요."},
-    {id:"my_aldiberry", icon:"i-honey", item:"알디 초콜릿 코팅 베리 (ALDI Orchard & Vine)", desc:"초콜릿을 입힌 냉동 베리",
-     where:"알디(ALDI) 냉동 코너", note:"호주 알디 사이트에서 이 상품을 찾지 못했어요. 시즌 한정일 수 있어 매장에서 확인해야 해요. 냉동 제품이라 현지에서 먹을 용도예요."}
+  // 마트·약국 상품 (한 목록). 카드의 ☆를 누르면 별표 — au_star에 저장되고 가족 기기끼리 맞춰짐
+  var MART_ITEMS = [
+    {"id": "m_timtam", "cat": "과자 · 스낵", "icon": "i-honey", "item": "팀탐(Tim Tam)", "desc": "오리지널 외에 민트초코·솔티드카라멜 등 한국에 없는 맛이 많아요. 박스 $4~6, 호주 기념품 1순위", "where": "울월스 · 콜스", "note": "반값 세일 때 여러 맛을 사두기 좋아요. 한정 맛은 시즌마다 바뀌어요."},
+    {"id": "m_pods", "cat": "과자 · 스낵", "icon": "i-honey", "item": "팟츠(Pods)", "desc": "초콜릿 잼을 채운 타르트 모양 비스킷, 약 $5. 스니커즈 맛이 인기", "where": "울월스 · 콜스", "note": "맛별로 진열돼 있어요. 녹기 쉬우니 숙소에서 시원하게 보관하세요."},
+    {"id": "my_shapes", "cat": "과자 · 스낵", "icon": "i-honey", "item": "아노츠 셰이프스 (Arnott's Shapes)", "desc": "양념 크래커. 피자·바비큐·치킨 크림프 맛이 인기", "where": "울월스 · 콜스", "note": "한국에 없는 맛이 많아요. 부피가 커서 몇 가지만 골라 담는 게 좋아요."},
+    {"id": "my_bhuja", "cat": "과자 · 스낵", "icon": "i-honey", "item": "부자 믹스 과자 (Bhuja)", "desc": "인도식 매콤 바삭 믹스 스낵(견과·콩·면 튀김)", "where": "울월스 · 콜스 스낵 코너", "note": "맛이 여러 가지라 처음엔 오리지널을 추천해요. 매운 편이라 아이들은 순한 맛으로."},
+    {"id": "my_redrock", "cat": "과자 · 스낵", "icon": "i-honey", "item": "레드락 델리 스위트칠리 & 사워크림 감자칩 (Red Rock Deli)", "desc": "호주에서 인기 있는 두툼한 감자칩", "where": "울월스 · 콜스 · 편의점", "note": "부피가 커서 현지 간식으로 먹고, 선물용은 작은 봉지로 고르세요."},
+    {"id": "my_grainwaves", "cat": "과자 · 스낵", "icon": "i-honey", "item": "그레인 웨이브 (Smith's Grain Waves)", "desc": "통곡물로 만든 물결 모양 칩. 사워크림 & 차이브 맛이 대표", "where": "울월스 · 콜스 과자 코너", "note": "일반 감자칩보다 덜 기름져 아이들 간식으로도 좋아요. 부피가 커서 현지 간식용으로, 작은 봉지 묶음도 있어요."},
+    {"id": "my_vegedeli", "cat": "과자 · 스낵", "icon": "i-honey", "item": "베지 델리 크리스프 오리지널 (Vege Chips Deli Crisps Original)", "desc": "주황·보라 고구마와 타로로 만든 채소칩, 100g. 은은하게 달고 짭짤한 맛", "where": "울월스 과자 코너", "note": "울월스 상품명은 'Vege Chips Deli Crisps Original'(일부 페이지는 'Original Sweet Potato')이에요. 콜스 판매는 확인하지 못했어요. 주요 알레르기 10가지가 없다고 표시돼 있어 아이들 간식으로도 무난해요. 자주색 고구마·노란 고구마·강황&치즈 맛도 있어요."},
+    {"id": "nt_shiitake", "cat": "과자 · 스낵", "icon": "i-honey", "item": "DJ&A 표고버섯 칩 (DJ&A Shiitake Mushroom Crisps)", "desc": "표고버섯을 통째로 튀긴 짭조름한 건강 스낵", "where": "울월스 · 콜스 건강식품·스낵 코너", "note": ""},
+    {"id": "m_chips", "cat": "과자 · 스낵", "icon": "i-bag", "item": "스미스 칩스 · 트위스티스 · 버거링", "desc": "각 약 $2.70. 한국 포카칩과 비슷하거나 호주 한정 스낵", "where": "울월스 · 콜스", "note": ""},
+    {"id": "nt_toobs", "cat": "과자 · 스낵", "icon": "i-honey", "item": "테이스티 툽스 (Tasty Toobs)", "desc": "진열하자마자 품절된다는 바삭한 튜브 모양 스낵", "where": "울월스 · 콜스", "note": ""},
+    {"id": "my_cobs", "cat": "과자 · 스낵", "icon": "i-honey", "item": "콥스 팝콘 (Cobs) · 밀크초코 드리즐 · 단짠", "desc": "밀크초콜릿을 뿌린 드리즐 팝콘(110g, 약 $4)과 라이틀리 솔티드 & 슬라이틀리 스위트 단짠 팝콘", "where": "울월스 과자 코너", "note": "단짠 맛은 자주 품절돼서 보이면 사두기. 드리즐 맛은 우유·대두 포함, 여름엔 녹기 쉬워요. 콜스 판매는 확인하지 못했어요."},
+    {"id": "nt_nobbys", "cat": "과자 · 스낵", "icon": "i-honey", "item": "노비스 파티 사이즈 땅콩 (Nobby's Party Size)", "desc": "호주 국민 땅콩·너트 스낵의 대용량 버전", "where": "울월스 · 콜스 스낵 코너", "note": "견과류는 한국 입국 시 농산물 면세 범위(10만원)에 들어가요."},
+    {"id": "m_macadamia", "cat": "과자 · 스낵", "icon": "i-leaf", "item": "마카다미아", "desc": "호주 원산, 껍질째 로스팅해 고소함 진함", "where": "울월스 · 콜스 · 케미스트 웨어하우스", "note": ""},
+    {"id": "my_obfinest", "cat": "과자 · 스낵", "icon": "i-honey", "item": "OB 파이니스트 무화과 & 아몬드 크래커 (OB Finest Fig & Almond)", "desc": "얇게 구운 무화과·아몬드 크래커, 150g. 치즈와 잘 어울려요", "where": "울월스 · 콜스 · IGA", "note": "과자보다는 크래커 코너에 있어요. 울월스·콜스 모두 약 $5(시세 추적 사이트 기준, 바뀔 수 있음). 같은 브랜드에 무화과&피칸, 무화과&크랜베리, 글루텐프리 무화과&피스타치오도 있어요."},
+    {"id": "my_bisko", "cat": "과자 · 스낵", "icon": "i-honey", "item": "비스코 피스타치오 크림 모먼츠 (Bisko Creme Moments) · 두쫀쿠 스타일", "desc": "피스타치오 크림을 채운 쇼트브레드, 140g", "where": "울월스", "note": "울월스 상품명은 'Bisko Bakehouse Creme Moments Shortbread With Pistachio Cream Filling 140g'이고 약 $3.90~4.35예요. 콜스 판매는 확인하지 못했어요. 스페큘러스 크림 맛도 있어요."},
+    {"id": "my_byronbay", "cat": "과자 · 스낵", "icon": "i-honey", "item": "바이런 베이 쿠키 (Byron Bay Cookies) · 선물용", "desc": "호주 대표 쿠키 브랜드. 고급스러운 포장이라 선물용으로 좋아요. 화이트초코 마카다미아·마카다미아 쇼트브레드가 인기", "where": "울월스(낱개·100g 바이트) · 데이비드 존스(선물 봉투·틴)", "note": "선물용 포장은 데이비드 존스 백화점이 좋아요. 기프트 백 $11.95(150g), 한정판 틴 $24.95(200g) 등이 있어요. 마트 제품은 100g 바이트가 약 $4로 나눠 주기 좋아요. 공항 판매 여부는 확인하지 못했어요."},
+    {"id": "nt_wwcookie", "cat": "과자 · 스낵", "icon": "i-honey", "item": "울월스 초코청크 쿠키 (Woolworths Chocolate Chunk Cookies)", "desc": "베이커리 코너의 큼직한 초콜릿 덩어리 쿠키", "where": "울월스 베이커리 코너", "note": ""},
+    {"id": "nt_appleslice", "cat": "과자 · 스낵", "icon": "i-honey", "item": "울월스 애플 슬라이스 쿠키 (Woolworths Apple Slice Cookies)", "desc": "호주식 애플 슬라이스 디저트를 쿠키로 만든 제품. 올해의 제품상 수상", "where": "울월스", "note": ""},
+    {"id": "m_cadbury", "cat": "초콜릿 · 사탕", "icon": "i-honey", "item": "캐드버리 데어리밀크 (Cadbury Dairy Milk)", "desc": "호주 마트 대표 초콜릿. 마트가 면세점보다 저렴하고 데어리밀크·프레도 등이 인기", "where": "울월스 · 콜스 (반값 세일 잦음)", "note": "여름이라 녹기 쉬워요. 귀국 직전에 사서 부치는 짐 안쪽에 넣으세요."},
+    {"id": "my_favourites", "cat": "초콜릿 · 사탕", "icon": "i-honey", "item": "캐드버리 페이버릿 (Cadbury Favourites) · 선물용", "desc": "캐드버리 미니 초콜릿바(크런치·플레이크·캐러멜로 등) 모둠 상자", "where": "울월스 · 콜스 · 빅W · 케이마트", "note": "상자 포장이라 회사·지인 선물로 나누기 좋아요. 마트 반값 세일 때 사면 저렴해요(가격은 매장에서 확인). 초콜릿이라 여름엔 녹기 쉬우니 귀국 직전에 사서 부치는 짐 안쪽에 넣으세요.", "photo": "m_cadbury"},
+    {"id": "m_violet", "cat": "초콜릿 · 사탕", "icon": "i-honey", "item": "바이올렛 크럼블", "desc": "약 $7. 초콜릿코팅 허니콤(호주판 달고나)", "where": "울월스 · 콜스", "note": ""},
+    {"id": "nt_whittakers", "cat": "초콜릿 · 사탕", "icon": "i-honey", "item": "휘태커스 베리 앤 비스킷 초콜릿 (Whittaker's Berry and Biscuit)", "desc": "뉴질랜드 프리미엄 초콜릿. 베리와 비스킷이 들어 있고 요즘 한국에서도 인기", "where": "울월스 · 콜스", "note": "여름엔 녹기 쉬워요."},
+    {"id": "nt_lindtdubai", "cat": "초콜릿 · 사탕", "icon": "i-honey", "item": "린트 두바이 스타일 초콜릿 (Lindt Dubai Style Chocolate)", "desc": "피스타치오와 카다이프를 넣은 두바이 초콜릿, 한 판 약 $20", "where": "울월스 · 콜스 · 린트 매장", "note": "인기 품목이라 품절이 잦아요. 여름엔 녹기 쉬워요."},
+    {"id": "nt_wwdark", "cat": "초콜릿 · 사탕", "icon": "i-honey", "item": "울월스 벨기에 다크초콜릿 히말라야 소금 (Woolworths Belgian Dark Chocolate with Himalayan Salt)", "desc": "가성비 좋은 자체 브랜드 단짠 다크초콜릿. 올해의 제품상 수상", "where": "울월스", "note": ""},
+    {"id": "nt_clinkers", "cat": "초콜릿 · 사탕", "icon": "i-honey", "item": "캐드버리 파스칼 클링커스 (Cadbury Pascall Clinkers)", "desc": "초콜릿을 입힌 바삭한 캔디. 틱톡 챌린지로 전국적으로 품절", "where": "울월스 · 콜스", "note": ""},
+    {"id": "nt_juicyburst", "cat": "초콜릿 · 사탕", "icon": "i-honey", "item": "내추럴 컨펙셔너리 주시 버스트 젤리 (The Natural Confectionery Co. Juicy Bursts)", "desc": "딸기·라즈베리 젤리. 깨물면 과즙이 터져요. 이 브랜드 젤리는 전부 맛있다는 평", "where": "울월스 · 콜스 사탕 코너", "note": "아이들 간식으로 좋아요."},
+    {"id": "nt_lamington", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-honey", "item": "울월스 글루텐프리 레밍턴 12개입 (Woolworths Free From Gluten Lamingtons)", "desc": "초콜릿과 코코넛 가루를 입힌 호주 전통 스펀지케이크, 글루텐프리 버전", "where": "울월스", "note": "Tokyo Lamington 가게에 가기 어려운 날 숙소에서 레밍턴을 맛보기 좋아요."},
+    {"id": "nt_wwslice", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-honey", "item": "울월스 냉장 케이크 슬라이스 (Woolworths Cake Slices)", "desc": "냉장 디저트 코너의 조각 케이크 라인. 어떤 걸 골라도 다 맛있다는 평", "where": "울월스 냉장 디저트 코너", "note": "냉장 제품이라 숙소에서 먹을 용도예요."},
+    {"id": "nt_cinnabon", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-honey", "item": "울월스 시나본 케이크 (Woolworths Cinnabon Cake)", "desc": "시나본 협업 시나몬 스펀지 케이크에 크림치즈 프로스팅", "where": "울월스 베이커리 코너", "note": "한정 판매일 수 있어 매장에서 확인하세요."},
+    {"id": "nt_mudcake", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-honey", "item": "울월스 초콜릿 머드케이크 (Woolworths Chocolate Mudcake)", "desc": "울월스 대표 국민 케이크. 한정판 맛이 나올 때마다 화제", "where": "울월스 베이커리 코너", "note": ""},
+    {"id": "nt_papicake", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-honey", "item": "피스타치오 파피 케이크 (Pistachio Papi Cake)", "desc": "피스타치오 스프레드와 크림치즈 아이싱을 올린 한정판 케이크", "where": "울월스", "note": "한정판이라 여행 때 없을 수 있어요."},
+    {"id": "nt_papispread", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-honey", "item": "피스타치오 파피 스프레드 (Pistachio Papi Spread)", "desc": "두바이 초콜릿 열풍을 타고 인기를 끈 피스타치오 크림", "where": "울월스", "note": "스프레드는 액체·젤류라 부치는 짐에 넣으세요."},
+    {"id": "nt_minipie", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-honey", "item": "울월스 미니 애플파이 4개입 (Woolworths Snack Apple Pies)", "desc": "한입 크기 사과파이. 2026 올해의 제품상 수상", "where": "울월스", "note": ""},
+    {"id": "nt_hcbcinnabon", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-honey", "item": "시나본 핫크로스번 (Cinnabon Hot Cross Buns)", "desc": "시나본 필링이 들어간 부활절 빵", "where": "울월스", "note": "박싱데이부터 부활절까지만 팔아서 2월 여행 때 살 수 있어요."},
+    {"id": "nt_hcbmud", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-honey", "item": "머드케이크 핫크로스번 (Mudcake Hot Cross Buns)", "desc": "초콜릿 필링을 넣은 머드케이크 맛 핫크로스번. 시즌 한정", "where": "울월스", "note": "시즌 한정이라 2월에 있을 가능성이 높아요."},
+    {"id": "my_bread", "cat": "케이크 · 빵 (현지에서 먹기)", "icon": "i-croissant", "item": "샌드위치 빵 (소노마 · 베이커스 딜라이트)", "desc": "숙소 아침·피크닉 샌드위치용 빵", "where": "소노마: 시드니 매장 · 일부 울월스 / 베이커스 딜라이트: 시드니·멜버른 곳곳", "note": "사워도우를 좋아하면 소노마, 아이들 샌드위치용 부드러운 식빵은 베이커스 딜라이트가 편해요. 베이커스 딜라이트는 전국 체인이라 멜버른에서도 찾기 쉬워요. 소노마의 울월스 입점 매장은 지점마다 달라 확인이 필요해요. 가이드 맛집의 Bourke Street Bakery도 빵을 통으로 팔아요."},
+    {"id": "m_gaytime", "cat": "아이스크림 · 냉동", "icon": "i-honey", "item": "골든게이타임", "desc": "바닐라+토피+초콜릿크럼. 1970년부터 이어진 국민 아이스크림 · 아이스크림", "where": "울월스 · 콜스 냉동 코너", "note": ""},
+    {"id": "my_connoisseur", "cat": "아이스크림 · 냉동", "icon": "i-honey", "item": "코노서 아이스크림 (Connoisseur) · 피스타치오 · 쿠키앤크림 · 식물성 헤이즐넛", "desc": "호주 프리미엄 아이스크림. 피스타치오 젤라또(1L 통·초코 스틱 4개입), 초코 코팅 쿠키앤크림 바, 유제품 없는 헤이즐넛 초콜릿", "where": "울월스 · 콜스 냉동 코너", "note": "피스타치오 1L 통은 정가 약 $12부터, 스틱 4개입은 반값 세일 때 $6(평소 약 $10). 피스타치오는 우유·대두 포함, 글루텐프리 아님. 냉동 제품이라 숙소 냉동실에 두고 먹을 용도예요."},
+    {"id": "nt_sorbetballs", "cat": "아이스크림 · 냉동", "icon": "i-honey", "item": "버블미 셔벗볼 (Bubbleme Sorbet Balls)", "desc": "한입 크기 과일 셔벗. 포도맛이 특히 구하기 어려움", "where": "울월스 · 콜스 냉동 코너", "note": "냉동 제품이라 숙소에서 먹을 용도예요."},
+    {"id": "my_aldiberry", "cat": "아이스크림 · 냉동", "icon": "i-honey", "item": "알디 초콜릿 코팅 베리 (ALDI Orchard & Vine)", "desc": "초콜릿을 입힌 냉동 베리", "where": "알디(ALDI) 냉동 코너", "note": "호주 알디 사이트에서 이 상품을 찾지 못했어요. 시즌 한정일 수 있어 매장에서 확인해야 해요. 냉동 제품이라 현지에서 먹을 용도예요."},
+    {"id": "my_jalna", "cat": "요거트 · 음료", "icon": "i-honey", "item": "잘나 그릭 스타일 플레인 요거트 (Jalna Greek Style Natural)", "desc": "꾸덕한 무가당 요거트. 숙소 아침용으로 추천받은 제품", "where": "울월스 · 콜스 유제품 코너", "note": "냉장 제품이라 한국에 가져올 수 없어요. 1kg 통은 4인 가족 아침 여러 번 먹기 좋아요. 꿀이나 과일을 곁들이면 아이들도 잘 먹어요."},
+    {"id": "my_yoghurt", "cat": "요거트 · 음료", "icon": "i-honey", "item": "더 요거트 숍 허니 · 깁스랜드 요거트 (The Yoghurt Shop · Gippsland Dairy)", "desc": "숙소 아침용 꾸덕한 요거트", "where": "콜스 · 울월스 유제품 코너", "note": "'허니 슬라이스' 맛은 찾지 못했어요. 가장 가까운 건 콜스의 '허니 스파이스' 그래놀라 요거트(170g, 약 $5)예요. 냉장 제품이라 한국에 가져올 수 없고, 현지에서 먹을 용도예요."},
+    {"id": "nt_cocobella", "cat": "요거트 · 음료", "icon": "i-honey", "item": "코코벨라 초코 코코넛워터 (Cocobella Chocolate Coconut Water)", "desc": "맛은 초코우유인데 칼로리가 낮아 초코우유 대신 마시기 좋음", "where": "울월스 · 콜스 음료 코너", "note": "액체라 기내에 들고 탈 수 없어요. 현지에서 마실 용도."},
+    {"id": "nt_bubbletea", "cat": "요거트 · 음료", "icon": "i-honey", "item": "아발란체 버블티 키트 (Avalanche Bubble Tea Kit)", "desc": "집에서 만드는 $8짜리 버블티. 틱톡에서 화제", "where": "울월스 · 콜스", "note": ""},
+    {"id": "m_twinings", "cat": "차 · 영양제", "icon": "i-leaf", "item": "트윙스(Twinings)", "desc": "티 코너 필수템, 다양한 블렌드", "where": "울월스 · 콜스", "note": ""},
+    {"id": "m_t2", "cat": "차 · 영양제", "icon": "i-leaf", "item": "T2 티", "desc": "선물용 틴 포장 인기, 전문매장이 더 다양", "where": "T2 매장 · 백화점", "note": ""},
+    {"id": "m_blackmores", "cat": "차 · 영양제", "icon": "i-pill", "item": "블랙모어스 · 스위스", "desc": "오메가3·멀티비타민, 한국 직구 대비 최대 50%+ 저렴", "where": "케미스트 웨어하우스", "note": ""},
+    {"id": "m_cenovis", "cat": "차 · 영양제", "icon": "i-pill", "item": "마더네스트 · 세노비스", "desc": "블랙모어스·스위스와 함께 3대 인기 영양제 브랜드", "where": "케미스트 웨어하우스", "note": ""},
+    {"id": "m_chemist", "cat": "차 · 영양제", "icon": "i-cart", "item": "케미스트 웨어하우스", "desc": "매주 브랜드 로테이션 '반값할인' — 영양제·화장품 구매 최적 · 매장", "where": "시드니·멜버른 곳곳", "note": ""},
+    {"id": "m_pawpaw", "cat": "뷰티 · 생활", "icon": "i-honey", "item": "루카스 포포 크림 (Lucas' Papaw Ointment)", "desc": "파파야 추출물 멀티 연고, $8~12. 입술·건조한 피부·벌레 물린 곳에 두루 쓰는 호주 국민 크림", "where": "케미스트 웨어하우스 · 울월스 · 콜스", "note": "빨간 용기가 정품이에요. 케미스트 웨어하우스가 싼 편이고 튜브형과 통형이 있어요. 기내에는 100mL 이하만 가능해요."},
+    {"id": "m_sunscreen", "cat": "뷰티 · 생활", "icon": "i-sun", "item": "선크림(Cancer Council 등)", "desc": "$15~25. 호주 SPF 기준이 엄격해 차단력 확실", "where": "울월스 · 콜스 · 케미스트 웨어하우스", "note": ""},
+    {"id": "m_sukin", "cat": "뷰티 · 생활", "icon": "i-leaf", "item": "수킨(Sukin)", "desc": "호주 내추럴 스킨케어, 중저가", "where": "케미스트 웨어하우스 · 울월스", "note": ""},
+    {"id": "m_bubble", "cat": "뷰티 · 생활", "icon": "i-leaf", "item": "버블(Bubble)", "desc": "최근 젊은층 인기 스킨케어", "where": "케미스트 웨어하우스 · 프라이스라인", "note": ""},
+    {"id": "my_colgate", "cat": "뷰티 · 생활", "icon": "i-pill", "item": "콜게이트 맥스 프레쉬 레인보우 (하트 알갱이 치약)", "desc": "미니 브레스 하트가 들어간 무지개색 치약, 100g", "where": "케미스트 웨어하우스 · 울월스 · 케이마트", "note": "콜스 판매는 확인하지 못했어요. 케미스트 웨어하우스가 반값 세일(정가 $7.99 → $3.99, 2025년 1월 기준)을 자주 해서 여기서 사는 게 가장 싸요. 울월스에도 있어요(상품명 'Colgate Max Fresh Toothpaste With Mini Breath Hearts Rainbow 100g'). 액체류라 기내 반입이 안 되니 부치는 짐에 넣으세요."},
+    {"id": "m_tinyteddy", "cat": "아이용품", "icon": "i-honey", "item": "타이니 테디(Tiny Teddy)", "desc": "곰돌이모양 국민 어린이쿠키", "where": "울월스 · 콜스", "note": ""},
+    {"id": "m_kidsvita", "cat": "아이용품", "icon": "i-pill", "item": "어린이 영양제", "desc": "Bioglan Kids 등 비타민C/아연 구미", "where": "케미스트 웨어하우스", "note": ""},
+    {"id": "m_zinc", "cat": "아이용품", "icon": "i-sun", "item": "아이용 징크스틱 선크림", "desc": "얼굴용, 초등학생 자외선 차단에 인기", "where": "케미스트 웨어하우스 · 울월스", "note": ""},
+    {"id": "m_bepanthen", "cat": "아이용품", "icon": "i-pill", "item": "베판텐(Bepanthen)", "desc": "상처·발진 연고, 상비용으로 좋음", "where": "케미스트 웨어하우스", "note": ""},
+    {"id": "m_panadol", "cat": "아이용품", "icon": "i-pill", "item": "파나돌/뉴로펜 키즈", "desc": "아이용 해열진통제 시럽", "where": "케미스트 웨어하우스 · 마트", "note": ""}
   ];
-  var MART_SNACK = [
-    {icon:"i-honey", id:"m_timtam", item:"팀탐(Tim Tam)", desc:"$4~6/박스. 민트초코·솔티드카라멜 등 한국에 없는 맛 다수"},
-    {icon:"i-honey", id:"m_pods", item:"팟츠(Pods)", desc:"약 $5. 타르트형 비스킷+초콜릿잼"},
-    {icon:"i-bag", id:"m_chips", item:"스미스 칩스 · 트위스티스 · 버거링", desc:"각 약 $2.70. 한국 포카칩과 비슷하거나 호주 한정 스낵"},
-    {icon:"i-honey", id:"m_violet", item:"바이올렛 크럼블", desc:"약 $7. 초콜릿코팅 허니콤(호주판 달고나)"},
-    {icon:"i-honey", id:"m_cadbury", item:"카드버리(Cadbury)", desc:"마트가 면세점보다 저렴. 데어리밀크·프레도 등"},
-    {icon:"i-honey", id:"m_gaytime", item:"골든게이타임", sig:"아이스크림", desc:"바닐라+토피+초콜릿크럼. 1970년부터 이어진 국민 아이스크림"},
-    {icon:"i-leaf", id:"m_macadamia", item:"마카다미아", desc:"호주 원산, 껍질째 로스팅해 고소함 진함"}
-  ];
-  var MART_HEALTH = [
-    {icon:"i-leaf", id:"m_twinings", item:"트윙스(Twinings)", desc:"티 코너 필수템, 다양한 블렌드"},
-    {icon:"i-leaf", id:"m_t2", item:"T2 티", desc:"선물용 틴 포장 인기, 전문매장이 더 다양"},
-    {icon:"i-pill", id:"m_blackmores", item:"블랙모어스 · 스위스", desc:"오메가3·멀티비타민, 한국 직구 대비 최대 50%+ 저렴"},
-    {icon:"i-pill", id:"m_cenovis", item:"마더네스트 · 세노비스", desc:"블랙모어스·스위스와 함께 3대 인기 영양제 브랜드"},
-    {icon:"i-cart", id:"m_chemist", item:"케미스트 웨어하우스", sig:"매장", desc:"매주 브랜드 로테이션 '반값할인' — 영양제·화장품 구매 최적"}
-  ];
-  var MART_BEAUTY = [
-    {icon:"i-honey", id:"m_pawpaw", item:"루카스 포포 크림", desc:"$8~12. \"호주 국민크림\", 파파야 추출 멀티유즈 연고. 빨간 용기가 정품"},
-    {icon:"i-sun", id:"m_sunscreen", item:"선크림(Cancer Council 등)", desc:"$15~25. 호주 SPF 기준이 엄격해 차단력 확실"},
-    {icon:"i-leaf", id:"m_sukin", item:"수킨(Sukin)", desc:"호주 내추럴 스킨케어, 중저가"},
-    {icon:"i-leaf", id:"m_bubble", item:"버블(Bubble)", desc:"최근 젊은층 인기 스킨케어"}
-  ];
-  var MART_KIDS = [
-    {icon:"i-honey", id:"m_tinyteddy", item:"타이니 테디(Tiny Teddy)", desc:"곰돌이모양 국민 어린이쿠키"},
-    {icon:"i-pill", id:"m_kidsvita", item:"어린이 영양제", desc:"Bioglan Kids 등 비타민C/아연 구미"},
-    {icon:"i-sun", id:"m_zinc", item:"아이용 징크스틱 선크림", desc:"얼굴용, 초등학생 자외선 차단에 인기"},
-    {icon:"i-pill", id:"m_bepanthen", item:"베판텐(Bepanthen)", desc:"상처·발진 연고, 상비용으로 좋음"},
-    {icon:"i-pill", id:"m_panadol", item:"파나돌/뉴로펜 키즈", desc:"아이용 해열진통제 시럽"}
-  ];
+  var DEFAULT_STAR = {my_colgate:1, my_obfinest:1, my_byronbay:1};
   var MART_SPOTS = [
     {icon:"i-bag", id:"qvb", item:"QVB(퀸빅토리아빌딩)", desc:"역사적 건축물, 패션·주얼리·홈웨어. 럭셔리 위주"},
     {icon:"i-bag", id:"m_pittst", region:"시티 · 서큘러키 · 달링하버", item:"피트 스트리트 몰", desc:"Myer·David Jones 백화점 아동복/장난감/문구까지 원스톱. 아이 옷 사기 가장 편한 곳"},
@@ -825,10 +816,10 @@
     try { saved = JSON.parse(localStorage.getItem("au_prep")||"{}"); } catch(e){}
     document.getElementById("prep-list").innerHTML = PREP.map(function(p){
       var checked = !!saved[p.id];
-      return '<label class="prep-item'+(checked?" checked":"")+'" data-id="'+p.id+'">'
+      return '<label class="prep-item'+(checked?" checked":"")+(p.important?" important":"")+'" data-id="'+p.id+'">'
         + '<input type="checkbox" '+(checked?"checked":"")+' onchange="togglePrep(\''+p.id+'\',this.checked)">'
         + '<span class="pic">'+svgUse(p.icon)+'</span>'
-        + '<span class="ptext"><b>'+esc(p.title)+'</b><span>'+esc(p.desc)+'</span></span>'
+        + '<span class="ptext"><b>'+esc(p.title)+(p.important?'<i class="imp-badge">중요</i>':'')+'</b><span>'+esc(p.desc)+'</span></span>'
         + '</label>';
     }).join("");
   }
@@ -856,7 +847,7 @@
   }
   // 담아둔 장소·맛집·체크리스트를 공유 저장소(trip/guide)에도 저장해 기기 간에 맞춤
   var guideRef = null;
-  var GUIDE_KEYS = {prep:"au_prep", places:"au_places", food:"au_food", removed:"au_removed", custom:"au_custom"};
+  var GUIDE_KEYS = {prep:"au_prep", places:"au_places", food:"au_food", removed:"au_removed", custom:"au_custom", star:"au_star"};
   function pushGuide(){
     if (!guideRef) return;
     var data = {updatedAt: Date.now()};
@@ -869,7 +860,7 @@
     for (var k in GUIDE_KEYS){
       if (d[k]) { try { localStorage.setItem(GUIDE_KEYS[k], JSON.stringify(d[k])); } catch(e){} }
     }
-    renderPrep(); renderPlaces(); renderFood();
+    renderPrep(); renderPlaces(); renderFood(); renderMart();
     emitGuideChange();
   }
   async function initGuideStore(){
@@ -1268,14 +1259,47 @@
     });
     document.getElementById("buy-asof").textContent = "조사 기준 "+(data.asof||"")+" · 가격은 블로그·매장 자료 기준이라 환율과 세일에 따라 달라요. 임직원 할인율은 공개 자료가 없어 사내 기준으로 확인하세요.";
   }
-  function renderMy(){
-    document.getElementById("mart-my").innerHTML = MART_MY.map(function(m){
-      var ph = m.photo || (PHOTOS[m.id] ? m.id : "");
-      var pic = ph ? '<img class="sph" src="img/'+ph+'.jpg" alt="'+esc(m.item)+'" loading="lazy">' : '<span class="sic">'+svgUse(m.icon)+'</span>';
-      return '<details class="buy-card my'+(m.star?' star':'')+'"><summary><span class="my-row">'+pic+'<span class="my-tx">'
-        + '<b>'+(m.star?'<i class="star">★</i>':'')+esc(m.item)+'</b><span>'+esc(m.desc)+'</span><span class="my-where">'+esc(m.where)+'</span></span></span></summary>'
-        + '<dl><dt>메모</dt><dd>'+esc(m.note)+'</dd><dt>사진</dt><dd><a href="'+imgLink(m.item.replace(/\(.*?\)/g,"").replace(/[^\w\s가-힣&]/g," ")+" "+(m.item.match(/\(([^)]*)\)/)||["",""])[1])+'" target="_blank" rel="noopener">구글에서 사진 보기 ↗</a></dd></dl></details>';
-    }).join("");
+  var STAR_ONLY = false;
+  function starMap(){
+    var m = loadPicks("au_star"), out = {}, k;
+    for (k in DEFAULT_STAR) out[k] = true;
+    for (k in m) out[k] = !!m[k];
+    return out;
+  }
+  window.toggleStar = function(id){
+    var cur = starMap(), m = loadPicks("au_star");
+    m[id] = cur[id] ? 0 : 1;
+    savePicks("au_star", m);
+    renderMart();
+  };
+  window.setStarOnly = function(on){ STAR_ONLY = !!on; renderMart(); };
+  function martCard(m, star){
+    var ph = m.photo || (PHOTOS[m.id] ? m.id : "");
+    var pic = ph ? '<img class="sph" src="img/'+ph+'.jpg" alt="'+esc(m.item)+'" loading="lazy">' : '<span class="sic">'+svgUse(m.icon)+'</span>';
+    var q = m.item.replace(/\(.*?\)/g," ")+" "+((m.item.match(/\(([^)]*)\)/)||["",""])[1]);
+    return '<div class="mcard'+(star?' star':'')+'">'
+      + '<button class="star-btn'+(star?' on':'')+'" aria-label="'+(star?'별표 빼기':'별표')+'" onclick="toggleStar(\''+m.id+'\')">'+(star?'★':'☆')+'</button>'
+      + '<details class="buy-card my"><summary><span class="my-row">'+pic+'<span class="my-tx">'
+      + '<b>'+esc(m.item)+'</b><span>'+esc(m.desc)+'</span>'+(m.where?'<span class="my-where">'+esc(m.where)+'</span>':'')+'</span></span></summary>'
+      + '<dl>'+(m.note?'<dt>메모</dt><dd>'+esc(m.note)+'</dd>':'')
+      + '<dt>사진</dt><dd><a href="'+imgLink(q)+'" target="_blank" rel="noopener">구글에서 사진 보기 ↗</a></dd></dl></details></div>';
+  }
+  function renderMart(){
+    var stars = starMap(), n = 0;
+    MART_ITEMS.forEach(function(m){ if (stars[m.id]) n++; });
+    document.getElementById("mart-filter").innerHTML =
+      '<button class="filter-btn'+(STAR_ONLY?'':' on')+'" onclick="setStarOnly(false)">전체<span>'+MART_ITEMS.length+'</span></button>'
+      + '<button class="filter-btn'+(STAR_ONLY?' on':'')+'" onclick="setStarOnly(true)">★ 별표만<span>'+n+'</span></button>';
+    var groups = [], map = {};
+    MART_ITEMS.forEach(function(m){
+      if (STAR_ONLY && !stars[m.id]) return;
+      if (!map[m.cat]){ map[m.cat] = []; groups.push(m.cat); }
+      map[m.cat].push(m);
+    });
+    document.getElementById("mart-list").innerHTML = groups.length ? groups.map(function(c){
+      return '<div class="subhead">'+esc(c)+'<span class="gcount">'+map[c].length+'</span></div><div class="shop-grid">'
+        + map[c].map(function(m){ return martCard(m, !!stars[m.id]); }).join("")+'</div>';
+    }).join("") : '<p class="fold-lede">아직 별표한 게 없어요. ☆를 눌러 꼭 살 것을 표시하세요.</p>';
   }
   function renderShop(arr, elId){
     document.getElementById(elId).innerHTML = arr.map(function(m){
@@ -1313,11 +1337,10 @@
   }
   // 마트&쇼핑 상품(팀탐·포포크림 등) — 장소가 아니라서 좌표가 없음. 루트 빌더에서 '살 것'으로 사용.
   function productItems(){
-    var out = [];
-    [["★ 우리 리스트",MART_MY],["간식",MART_SNACK],["차·영양제",MART_HEALTH],["뷰티",MART_BEAUTY],["아이용품",MART_KIDS]].forEach(function(g){
-      g[1].forEach(function(m){
-        out.push({id:m.id, kind:"mart", title:(m.star?"★ ":"")+m.item, cat:g[0], icon:m.icon, desc:m.desc, sig:m.sig || "", tags:(GTAGS[m.id] || (m.where?[m.where.split(" ")[0]]:[])).slice()});
-      });
+    var out = [], stars = starMap();
+    MART_ITEMS.forEach(function(m){
+      out.push({id:m.id, kind:"mart", title:(stars[m.id]?"★ ":"")+m.item, cat:m.cat, icon:m.icon, desc:m.desc, sig:"",
+                tags:(GTAGS[m.id] || (m.where?[m.where.split(" ")[0]]:[])).slice()});
     });
     return out;
   }
@@ -1366,11 +1389,7 @@
   renderPrep();
   renderPlaces();
   renderFood();
-  renderMy();
-  renderShop(MART_SNACK, "mart-snack");
-  renderShop(MART_HEALTH, "mart-health");
-  renderShop(MART_BEAUTY, "mart-beauty");
-  renderShop(MART_KIDS, "mart-kids");
+  renderMart();
   renderShop(MART_SPOTS, "mart-spots");
   renderBuy();
   renderShop(BRING, "bring-grid");
