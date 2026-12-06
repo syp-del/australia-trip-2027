@@ -2441,5 +2441,30 @@
   "verified": "secondary",
   "src": "",
   "geo": "osm"
+ },
+ "pietin": {
+  "lat": -33.89555,
+  "lng": 151.18265,
+  "geo": "osm"
+ },
+ "tokyolamington": {
+  "lat": -33.897,
+  "lng": 151.17843,
+  "geo": "osm"
+ },
+ "tokyolamingtonmel": {
+  "lat": -37.79671,
+  "lng": 144.96553,
+  "geo": "osm"
+ },
+ "pieinthesky": {
+  "lat": -37.8555,
+  "lng": 145.36572,
+  "geo": "osm"
+ },
+ "pavqueen": {
+  "lat": -37.77804,
+  "lng": 145.03086,
+  "geo": "osm"
  }
 }

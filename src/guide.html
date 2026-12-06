@@ -687,7 +687,7 @@
     {id:"speedos", region:"본다이", icon:"i-coffee", title:"Speedo's Cafe", sig:"브런치", desc:"126 Ramsgate Ave, North Bondi. 해변 바로 앞, 가족 동반 환영. $18~25.", q:"Speedo's Cafe North Bondi"},
     {id:"nbfish", region:"본다이", icon:"i-wave", title:"North Bondi Fish", sig:"해산물 · 키즈메뉴", desc:"North Bondi. 아이와 가기 좋은 해산물 전문점.", q:"North Bondi Fish"},
 
-    {id:"bourke", region:"서리힐스 · 달링허스트", icon:"i-croissant", title:"Bourke Street Bakery", sig:"진저 브륄레 타르트 ($5~5.5)", desc:"633 Bourke St, Surry Hills. 소시지롤도 유명. 워크인 가능.", q:"Bourke Street Bakery Surry Hills"},
+    {id:"bourke", region:"서리힐스 · 달링허스트", icon:"i-croissant", title:"Bourke Street Bakery", sig:"미트파이(소고기 브리스킷·버섯·레드와인) · 진저 브륄레 타르트", desc:"633 Bourke St, Surry Hills. 소시지롤도 유명. 워크인 가능.", q:"Bourke Street Bakery Surry Hills"},
     {id:"paramount", region:"서리힐스 · 달링허스트", icon:"i-coffee", title:"Paramount Coffee Project", sig:"커피 · 브런치", desc:"80 Commonwealth St, Surry Hills. 커피 $6~10 / 메인 $20~40.", q:"Paramount Coffee Project Sydney"},
     {id:"ellu", region:"서리힐스 · 달링허스트", icon:"i-coffee", title:"Ellu Cafe", sig:"바스크 치즈케이크", desc:"288 Crown St, Surry Hills. 한국인 셰프 운영, 사워도우 토스트류. 워크인.", q:"Ellu Cafe Surry Hills"},
 
@@ -884,7 +884,7 @@
   var GROUP = {place:"theme", food:"theme"};
   var THEME_ORDER = {
     place:["동물 만나기","수영 · 물놀이","놀이터 · 놀이공원","박물관 · 실내","전망 · 노을","공원 · 피크닉","마켓 · 쇼핑","투어 · 드라이브","체험","숙소 · 캠핑 · 온천","그 밖의 곳"],
-    food:["고기 · 버거","이탈리안","해산물","아시안 · 세계 음식","브런치","커피","베이커리","디저트","그 밖의 곳"]
+    food:["브런치","미트파이","호주 디저트 (레밍턴 · 파블로바)","고기 · 버거","이탈리안","해산물","아시안 · 세계 음식","커피","베이커리","디저트","그 밖의 곳"]
   };
   var THEME_OF = {place:{}, food:{}};
   (function(){
@@ -904,6 +904,8 @@
     set("food","해산물",["해산물","피시앤칩스"]);
     set("food","아시안 · 세계 음식",["한식","한인타운","중식","딤섬","태국","베트남","쌀국수","말레이","마라탕","케밥","푸드코트"]);
     set("food","브런치",["브런치","팬케이크","샌드위치"]);
+    set("food","미트파이",["미트파이","파이"]);
+    set("food","호주 디저트 (레밍턴 · 파블로바)",["레밍턴","파블로바"]);
     set("food","커피",["커피"]);
     set("food","베이커리",["베이커리","크루아상","파이","도넛"]);
     set("food","디저트",["디저트","젤라또","아이스크림","초콜릿"]);
