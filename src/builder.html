@@ -740,7 +740,7 @@
     camp3:{hours:"캠퍼밴 반납 마감 시각은 예약할 때 확인", caution:{"*":"2일차 다음 날에 넣으세요"}},
     gor:{hours:"당일 투어 매일 출발 (약 07:30~20:30, 12~13시간)"},
     gordrive:{hours:"12사도 방문자센터 2026년 기준 서머타임 08:00~20:00 · 사전 예약제 예고", caution:{"*":"전날 포트캠벨(로크 아드 모터인)에서 1박하는 일정 기준이에요"}},
-    pbphillip:{hours:"퍼핑빌리 매일 운행(월~목은 레이크사이드까지) · 펭귄퍼레이드 2월 20:30 전후 · 투어 사전 예약"},
+    pbphillip:{hours:"조이투어 예약 확정 · 펭귄퍼레이드 2월 20:45 전후(일반석)", caution:{"*":"퍼핑빌리 공식 예약 달력에 2/1~2/20이 운행 일정 없음으로 나와요 — 조이투어에 확인"}},
     phillip:{hours:"펭귄퍼레이드 매일 일몰 무렵(2월 20:30 전후) · 사전예약 필수, 투어로 가면 숙소 복귀 자정 무렵"},
     qvmarket:{hours:"화·목·금 06:00~15:00 · 토 06:00~16:00 · 일 09:00~16:00",
       closed:{"월":"퀸빅토리아마켓은 월요일 휴무예요", "수":"퀸빅토리아마켓은 수요일 낮 휴무예요 (여름 수요일 밤 나이트마켓은 별도, 운영 여부 확인)"}},
@@ -906,8 +906,7 @@
 
   var PRESETS = {
     WITH_MEL: {
-      A: {"2/11":"taronga","2/12":"bondi","2/13":"bluemtn","2/15":"gor","2/16":"qvmarket","2/17":"phillip"},
-      B: {"2/11":"taronga","2/12":"jogbbq","2/13":"marketcruise","2/15":"stkilda","2/16":"qvmarket","2/17":"phillip"}
+      A: {"2/11":"taronga","2/12":"jogbbq","2/13":"marketcruise","2/15":"gordrive","2/16":"qvmarket","2/17":"pbphillip"}
     },
     SYD_ONLY: {
       C: {"2/11":"royalnp","2/12":"bondi","2/13":"marketcruise","2/14":"portstephens","2/15":"taronga","2/16":"kiama","2/17":"huntervalley"}
@@ -1283,8 +1282,7 @@
     var row = document.getElementById("preset-row");
     var html = "";
     if (state.mode==="WITH_MEL"){
-      html += '<button class="preset-btn a" onclick="applyPreset(\'A\')">'+svgUse("i-quokka")+'플랜A 모험형 한번에 적용</button>';
-      html += '<button class="preset-btn b" onclick="applyPreset(\'B\')">'+svgUse("i-picnic")+'플랜B 여유형 한번에 적용</button>';
+      html += '<button class="preset-btn a" onclick="applyPreset(\'A\')">'+svgUse("i-quokka")+'확정 일정으로 되돌리기</button>';
     } else {
       html += '<button class="preset-btn c" onclick="applyPreset(\'C\')">'+svgUse("i-tour")+'시드니 로드트립 추천안 적용</button>';
     }
@@ -1302,7 +1300,7 @@
   function renderCompare(){
     var box = document.getElementById("plan-compare");
     if (!box) return;
-    if (state.mode!=="WITH_MEL"){ box.innerHTML = ""; return; }
+    box.innerHTML = ""; return;   // 일정이 확정돼 플랜 A·B 비교는 숨김
     var prev = box.querySelector("details");
     var a = presetBudget("WITH_MEL","A"), b = presetBudget("WITH_MEL","B"), f = MODES.WITH_MEL.fixed;
     function stat(x){
