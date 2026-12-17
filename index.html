@@ -894,8 +894,8 @@
     <section>
       <h2>확정된 것과 남은 것</h2>
       <div class="hm-facts">
-        <div class="hm-fact"><div class="k">가는 편 · 대한항공 KE403</div><div class="v">2/9(화) 인천 T2 출발</div><div class="d">2/10(수) 시드니 도착 · 편명이 OZ601에서 바뀜, 출발·도착 시각 재확인</div><span class="hm-pill ok">발권 완료</span></div>
-        <div class="hm-fact"><div class="k">오는 편 · 대한항공 KE402</div><div class="v">2/18(목) 21:55 시드니 T1</div><div class="d">2/19(금) 06:35 인천 T2 도착 · 약 10시간 40분 · B787-10</div><span class="hm-pill ok">일정 변경 완료</span></div>
+        <div class="hm-fact"><div class="k">가는 편 · 대한항공 KE403</div><div class="v">2/9(화) 20:00 인천 T2</div><div class="d">2/10(수) 08:20 시드니 도착 · A380-800 · 2층 82C·82D·82E·82F</div><span class="hm-pill ok">발권 완료</span></div>
+        <div class="hm-fact"><div class="k">오는 편 · 대한항공 KE402</div><div class="v">2/18(목) 21:55 시드니 T1</div><div class="d">2/19(금) 06:35 인천 T2 도착 · B787-10 · 50H·50J·51H·51J</div><span class="hm-pill ok">일정 변경 완료</span></div>
         <div class="hm-fact"><div class="k">시드니 숙소</div><div class="v">메리턴 스위트 월드타워</div><div class="d">2/10~2/14 4박 · AUD 1,867.50 · 현장 결제</div><span class="hm-pill ok">예약 완료</span><div class="hm-due" data-due="2027-02-09">무료 취소 2027.2.9(화)까지</div></div>
         <div class="hm-fact"><div class="k">2/14 포트캠벨</div><div class="v">로크 아드 모터인</div><div class="d">2/14~2/15 1박 · 호텔스닷컴 317,658원</div><span class="hm-pill ok">예약 완료</span><div class="hm-due" data-due="2027-02-07">무료 취소 2027.2.7(일)까지</div></div>
         <div class="hm-fact"><div class="k">2/15 이후</div><div class="v">멜버른 숙소 · 국내선 · 렌터카</div><div class="d">멜버른 3박, 국내선(2/14 오전 · 2/18 낮), 2/14 렌터카가 남았어요</div><span class="hm-pill todo">미예약</span></div>
@@ -1362,9 +1362,9 @@ derivative work: · CC BY-SA 4.0</li>
       <div class="due-card">
         <div class="due-head"><b>확정 예약 · 무료 취소 기한</b><span>이 날짜를 넘기면 수수료가 붙거나 취소가 안 돼요</span></div>
         <div class="due-row">
-          <div class="due-what"><b>항공권 왕복 (대한항공)</b><span>가는 편 KE403 2/9 인천→시드니 · 오는 편 KE402 2/18(목) 21:55 시드니 T1 → 2/19(금) 06:35 인천 T2</span></div>
+          <div class="due-what"><b>항공권 왕복 (대한항공)</b><span>가는 편 KE403 2/9(화) 20:00 인천 T2 → 2/10(수) 08:20 시드니 · A380-800 2층 82C·82D·82E·82F<br>오는 편 KE402 2/18(목) 21:55 시드니 T1 → 2/19(금) 06:35 인천 T2 · B787-10 50H·50J·51H·51J</span></div>
           <div class="due-when">일정 변경 완료</div>
-          <p>오는 편을 하루 당겨 2/18 밤 비행기로 바꿨어요. 그래서 시드니 마지막 밤 숙소는 필요 없어요. 2/18 멜버른→시드니 국내선은 늦어도 15~16시 전 출발편으로 잡고, 시드니에서 국내선 터미널 → 국제선 T1 이동(10~20분)과 짐 다시 부치기를 감안하세요. 가는 편은 편명이 OZ601에서 KE403으로 바뀌었으니 출발·도착 시각을 한 번 더 확인하세요.</p>
+          <p>오는 편을 하루 당겨 2/18 밤 비행기로 바꿨어요. 그래서 시드니 마지막 밤 숙소는 필요 없어요. 2/18 멜버른→시드니 국내선은 늦어도 15~16시 전 출발편으로 잡고, 시드니에서 국내선 터미널 → 국제선 T1 이동(10~20분)과 짐 다시 부치기를 감안하세요.</p>
         </div>
         <div class="due-row">
           <div class="due-what"><b>시드니 숙소 · 메리턴 스위트 월드타워</b><span>2/10~2/14 4박 · AUD 1,867.50 · 현장 결제</span></div>
@@ -1904,9 +1904,9 @@ derivative work: · CC BY-SA 4.0</li>
   // 고정일(도착·이동·귀국)의 하루 흐름. city는 그날 밤 묵는 도시.
   var FIXED = {
     arrival:{date:"2/10", dow:"수", type:"arrival", city:"SYD", label:"도착 · 시차적응", icon:"i-sunset",
-      note:"대한항공 KE403 08:30경 시드니 도착(편명 변경, 도착 시각 재확인) · 메리턴 스위트 월드타워 체크인",
+      note:"대한항공 KE403(A380) 2/9 20:00 인천 출발 → 08:20 시드니 도착 · 메리턴 스위트 월드타워 체크인",
       timeline:[
-        {tod:"오전", text:"08:30경 도착 → 짐 보관 → 달링하버 가볍게 산책, 근처 카페에서 브런치"},
+        {tod:"오전", text:"08:20 도착 → 입국심사·짐 찾기 → 숙소에 짐 보관 → 달링하버 가볍게 산책, 근처 카페에서 브런치"},
         {tod:"오후", text:"체크인, 근처 마트(울월스)에서 장보기 — 이번 여행 첫 집밥 재료"},
         {tod:"저녁", text:"달링하버에서 첫 노을 감상 후 숙소에서 가볍게 저녁"}
       ]},
@@ -1930,7 +1930,7 @@ derivative work: · CC BY-SA 4.0</li>
         {tod:"낮", text:"멜버른 공항(스카이버스 약 30분) → 국내선으로 시드니. 지연에 대비해 늦어도 15~16시 전 출발편으로"},
         {tod:"오후", text:"시드니 국내선 터미널 도착 → 국제선 T1으로 이동(T-Bus 또는 공항철도 한 정거장, 10~20분). 국내선과 국제선은 따로 예약이라 짐을 다시 부쳐야 해요"},
         {tod:"저녁", text:"출발 3시간 전(18:55)쯤 대한항공 체크인 → 세금 환급(TRS)은 출국심사 뒤, 출발 30분 전(21:25)까지 — 줄이 길 수 있으니 일찍"},
-        {tod:"밤", text:"21:55 KE402(B787-10) 출발 → 2/19(금) 06:35 인천 T2 도착(약 10시간 40분)"}
+        {tod:"밤", text:"21:55 KE402(B787-10, 좌석 50H·50J·51H·51J) 출발 → 2/19(금) 06:35 인천 T2 도착(약 10시간 40분)"}
       ]},
     departSyd:{date:"2/18", dow:"목", type:"depart", city:"SYD", label:"귀국(21:55)", icon:"i-plane",
       note:"대한항공 KE402 21:55 시드니 T1 출발 → 2/19(금) 06:35 인천 T2 도착",
