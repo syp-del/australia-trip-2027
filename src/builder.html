@@ -637,7 +637,7 @@
         tips:[
           "확정 후 취소·날짜 변경·환불이 안 되는 상품이에요. 퍼핑빌리 시간 변동으로 일정이 빠져도 보상이 없다고 적혀 있어요.",
           "펭귄은 일반석이에요. 관람석 좌우 끝자리를 노리고, 관람이 끝나면 보드워크에서 가까이 보세요.",
-          "자정 무렵 돌아오니 다음 날(2/18) 시드니행은 오후 비행기로 잡으세요."
+          "자정 무렵 돌아오고 다음 날(2/18) 밤 21:55 시드니 출국이에요. 멜버른→시드니 국내선은 낮 편(15~16시 전 출발)으로 잡으세요."
         ]},
       {id:"phillip", title:"필립아일랜드 펭귄퍼레이드", desc:"야생 리틀펭귄, 저녁 투어", intensity:"heavy", tags:["animal"], icon:"i-penguin", cost:[43,59],
         zone:"mel-mornington", stops:["phillipisland"],
@@ -782,12 +782,12 @@
         {date:"2/16", dow:"화", city:"MEL"},
         {date:"2/17", dow:"수", city:"MEL"}
       ],
-      fixed:{low:185+79+18+70+27+97+36, high:185+101+25+80+41+146+54},
-      fixedNote:"시드니숙소(176, AUD1,867.50 확정)+아폴로베이 1박(44, 확정)+멜버른숙소+시드니 마지막밤+국내선(67~76)+현지교통+식비+기타"
+      fixed:{low:185+46+79+70+27+97+36, high:185+46+101+80+41+146+54},
+      fixedNote:"시드니숙소(176, AUD1,867.50 확정)+아폴로베이 1박(44, 확정)+멜버른숙소+국내선(67~76)+현지교통+식비+기타"
     },
     SYD_ONLY: {
-      label:"시드니 9박, 멜버른 없이 근교만",
-      lede:"시드니에 계속 머물며 근교로 당일치기를 다니는 방식이에요. 8일 모두 시드니 기준이라 테마 폭이 넓고, 국내선이 없어 이동 부담과 경비가 가장 낮아요. 캠핑을 좋아한다면 캠퍼밴 1·2·3일차 카드 3장을 연속된 날짜에 넣어 2박3일 캠핑으로 바꿀 수 있어요.",
+      label:"시드니 8박, 멜버른 없이 근교만",
+      lede:"시드니에 계속 머물며 근교로 당일치기를 다니는 방식이에요. 7일 모두 시드니 기준이라 테마 폭이 넓고, 국내선이 없어 이동 부담과 경비가 가장 낮아요. 캠핑을 좋아한다면 캠퍼밴 1·2·3일차 카드 3장을 연속된 날짜에 넣어 2박3일 캠핑으로 바꿀 수 있어요.",
       slots:[
         {date:"2/11", dow:"목", city:"SYD"},
         {date:"2/12", dow:"금", city:"SYD"},
@@ -795,18 +795,17 @@
         {date:"2/14", dow:"일", city:"SYD"},
         {date:"2/15", dow:"월", city:"SYD"},
         {date:"2/16", dow:"화", city:"SYD"},
-        {date:"2/17", dow:"수", city:"SYD"},
-        {date:"2/18", dow:"목", city:"SYD"}
+        {date:"2/17", dow:"수", city:"SYD"}
       ],
-      fixed:{low:185+140+27+97+36, high:185+190+41+146+54},
-      fixedNote:"시드니숙소 4박(176, AUD1,867.50 확정)+추가 5박(133~181)+현지교통+식비+기타 — 국내선 없음"
+      fixed:{low:185+106+27+97+36, high:185+145+41+146+54},
+      fixedNote:"시드니숙소 4박(176, AUD1,867.50 확정)+추가 4박(106~145)+현지교통+식비+기타 — 국내선 없음"
     }
   };
 
   // 고정일(도착·이동·귀국)의 하루 흐름. city는 그날 밤 묵는 도시.
   var FIXED = {
     arrival:{date:"2/10", dow:"수", type:"arrival", city:"SYD", label:"도착 · 시차적응", icon:"i-sunset",
-      note:"OZ601 08:30경 시드니 도착 · 메리턴 스위트 월드타워 체크인",
+      note:"대한항공 KE403 08:30경 시드니 도착(편명 변경, 도착 시각 재확인) · 메리턴 스위트 월드타워 체크인",
       timeline:[
         {tod:"오전", text:"08:30경 도착 → 짐 보관 → 달링하버 가볍게 산책, 근처 카페에서 브런치"},
         {tod:"오후", text:"체크인, 근처 마트(울월스)에서 장보기 — 이번 여행 첫 집밥 재료"},
@@ -825,18 +824,22 @@
         {tod:"저녁", text:"17:45–18:25 케넷리버 Grey River Rd 야생 코알라 찾기(Kafe Koala 근처 주차, 카페는 17시경 마감 가능). → 숙소까지 약 25분."},
         {tod:"저녁", text:"18:50 Seafarers Getaway(스킨스크릭) 체크인 → 아폴로베이 시내 5~7분. 피셔맨스 코업 피시앤칩스는 19:00 마감이라 빠듯하면 그레이트 오션로드 브루하우스에서 저녁 → 둘리스 아이스크림 → 해변·포쇼어 놀이터 산책. 체력이 남으면 매리너스 룩아웃 일몰(약 20:20~20:30, 확인 필요). 어두워진 뒤 시골길 운전은 야생동물 때문에 최소화."}
       ]},
-    toSyd:{date:"2/18", dow:"목", type:"travel", city:"SYD", label:"멜버른→시드니", icon:"i-plane",
-      note:"오후 국내선 · 시드니 공항 인근 1박(미예약)",
+    toSyd:{date:"2/18", dow:"목", type:"depart", city:"SYD", label:"멜버른→시드니→귀국(21:55)", icon:"i-plane",
+      note:"낮 국내선으로 시드니 · 대한항공 KE402 21:55 시드니 T1 출발 → 2/19(금) 06:35 인천 T2 도착 · 기내 1박",
       timeline:[
-        {tod:"오전", text:"전날 밤늦게 돌아왔으니 늦잠, 느긋하게 체크아웃"},
-        {tod:"낮", text:"오후 국내선으로 시드니 복귀"},
-        {tod:"오후", text:"공항 인근 숙소 체크인, 근처 마트에서 과자·초콜릿 몰아 사기"},
-        {tod:"저녁", text:"짐 정리 — 다음 날 10:20 출국, 세금 환급(TRS)은 09:50까지"}
+        {tod:"오전", text:"전날 밤늦게 돌아왔으니 늦잠, 멜버른 숙소 체크아웃(짐 보관 가능한지 미리 확인)"},
+        {tod:"낮", text:"멜버른 공항(스카이버스 약 30분) → 국내선으로 시드니. 지연에 대비해 늦어도 15~16시 전 출발편으로"},
+        {tod:"오후", text:"시드니 국내선 터미널 도착 → 국제선 T1으로 이동(T-Bus 또는 공항철도 한 정거장, 10~20분). 국내선과 국제선은 따로 예약이라 짐을 다시 부쳐야 해요"},
+        {tod:"저녁", text:"출발 3시간 전(18:55)쯤 대한항공 체크인 → 세금 환급(TRS)은 출국심사 뒤, 출발 30분 전(21:25)까지 — 줄이 길 수 있으니 일찍"},
+        {tod:"밤", text:"21:55 KE402(B787-10) 출발 → 2/19(금) 06:35 인천 T2 도착(약 10시간 40분)"}
       ]},
-    depart:{date:"2/19", dow:"금", type:"depart", city:"SYD", label:"귀국(10:20)", icon:"i-plane",
-      note:"OZ602 10:20 시드니 출발",
+    departSyd:{date:"2/18", dow:"목", type:"depart", city:"SYD", label:"귀국(21:55)", icon:"i-plane",
+      note:"대한항공 KE402 21:55 시드니 T1 출발 → 2/19(금) 06:35 인천 T2 도착",
       timeline:[
-        {tod:"오전", text:"10:20 OZ602 시드니 출발 → 인천"}
+        {tod:"오전", text:"체크아웃, 짐 보관 → 시내에서 마지막 쇼핑·점심"},
+        {tod:"오후", text:"짐 찾아 공항 T1으로(시내에서 공항철도 약 15분)"},
+        {tod:"저녁", text:"18:55쯤 체크인 → 세금 환급(TRS)은 출발 30분 전(21:25)까지"},
+        {tod:"밤", text:"21:55 KE402 출발 → 2/19(금) 06:35 인천 T2 도착"}
       ]}
   };
   // 금액(만원)은 1 AUD = 993원으로 환산해 둔 값이라, 현재 기준 환율 945원으로 맞춤
@@ -856,8 +859,7 @@
       {date:"2/15", dow:"월", type:"pick", city:"MEL"},
       {date:"2/16", dow:"화", type:"pick", city:"MEL"},
       {date:"2/17", dow:"수", type:"pick", city:"MEL"},
-      FIXED.toSyd,
-      FIXED.depart
+      FIXED.toSyd
     ],
     SYD_ONLY: [
       FIXED.arrival,
@@ -868,8 +870,7 @@
       {date:"2/15", dow:"월", type:"pick", city:"SYD"},
       {date:"2/16", dow:"화", type:"pick", city:"SYD"},
       {date:"2/17", dow:"수", type:"pick", city:"SYD"},
-      {date:"2/18", dow:"목", type:"pick", city:"SYD"},
-      FIXED.depart
+      FIXED.departSyd
     ]
   };
 
@@ -878,12 +879,11 @@
       if (["2/10","2/11","2/12","2/13"].indexOf(date)!==-1) return {name:"메리턴 스위트 월드타워", status:"booked"};
       if (date==="2/14") return {name:"씨페어러스 겟어웨이(아폴로베이)", status:"booked"};
       if (["2/15","2/16","2/17"].indexOf(date)!==-1) return {name:"멜버른 숙소", status:"unbooked"};
-      if (date==="2/18") return {name:"시드니 공항 인근 숙소", status:"unbooked"};
       return null;
     },
     SYD_ONLY: function(date){
       if (["2/10","2/11","2/12","2/13"].indexOf(date)!==-1) return {name:"메리턴 스위트 월드타워", status:"booked"};
-      if (["2/14","2/15","2/16","2/17","2/18"].indexOf(date)!==-1) return {name:"시드니 숙소 연장", status:"unbooked"};
+      if (["2/14","2/15","2/16","2/17"].indexOf(date)!==-1) return {name:"시드니 숙소 연장", status:"unbooked"};
       return null;
     }
   };
@@ -911,7 +911,7 @@
       B: {"2/11":"taronga","2/12":"jogbbq","2/13":"marketcruise","2/15":"stkilda","2/16":"qvmarket","2/17":"phillip"}
     },
     SYD_ONLY: {
-      C: {"2/11":"royalnp","2/12":"bondi","2/13":"marketcruise","2/14":"portstephens","2/15":"taronga","2/16":"kiama","2/17":"huntervalley","2/18":"jogbbq"}
+      C: {"2/11":"royalnp","2/12":"bondi","2/13":"marketcruise","2/14":"portstephens","2/15":"taronga","2/16":"kiama","2/17":"huntervalley"}
     }
   };
 
@@ -1549,7 +1549,7 @@
   var LEAFLET_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
   var LEAFLET_SRI = "sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO";
   var HOTEL = {ll:[-33.8773, 151.2069], name:"메리턴 스위트 월드타워", note:"95 Liverpool St, Sydney · 2/10~2/14 4박 예약 완료"};
-  var SYD_AIRPORT = [-33.9399, 151.1753];   // 2/18 공항 인근 1박 · 2/19 출국
+  var SYD_AIRPORT = [-33.9399, 151.1753];   // 2/18 21:55 KE402 출국 (T1)
   var MEL_BASE = [-37.8136, 144.9631];      // 멜버른 숙소 미예약 — 도심(CBD)을 기준점으로
   var APOLLO_BAY = [-38.7300, 143.6978];    // 2/14 씨페어러스 겟어웨이(6080 Great Ocean Rd, Apollo Bay) 1박 예약 완료
   var VIEWS = {
